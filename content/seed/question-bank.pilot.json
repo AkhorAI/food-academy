@@ -1,0 +1,1005 @@
+{
+ "note": "Pilot batch. Server shuffles option order per attempt; 'isCorrect' never leaves the server.",
+ "questions": [
+  {
+   "code": "Q-FS-0001",
+   "area": "CLEANLINESS",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "food-safety",
+    "temperature"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Muzlatgich va muzlatkichning to'g'ri saqlash haroratlari qanday?",
+     "options": {
+      "A": "Muzlatgich 0–5 °C; muzlatkich −18 °C yoki past",
+      "B": "Muzlatgich 5–10 °C; muzlatkich −5 °C",
+      "C": "Muzlatgich 10–15 °C; muzlatkich −10 °C",
+      "D": "Muzlatgich 0–5 °C; muzlatkich 0 °C"
+     },
+     "explanation": "Muzlatgich: 0–5 °C. Muzlatkich: −18 °C yoki past."
+    },
+    "ru": {
+     "text": "Какие температуры хранения правильны для холодильника и морозильной камеры?",
+     "options": {
+      "A": "Холодильник 0–5 °C; морозильник −18 °C или ниже",
+      "B": "Холодильник 5–10 °C; морозильник −5 °C",
+      "C": "Холодильник 10–15 °C; морозильник −10 °C",
+      "D": "Холодильник 0–5 °C; морозильник 0 °C"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "냉장고와 냉동고의 올바른 보관 온도는 무엇입니까?",
+     "options": {
+      "A": "냉장 0–5 °C, 냉동 −18 °C 이하",
+      "B": "냉장 5–10 °C, 냉동 −5 °C",
+      "C": "냉장 10–15 °C, 냉동 −10 °C",
+      "D": "냉장 0–5 °C, 냉동 0 °C"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "What are the correct storage temperatures for the refrigerator (chiller) and the freezer?",
+     "options": {
+      "A": "Chiller 0–5 °C; freezer −18 °C or below",
+      "B": "Chiller 5–10 °C; freezer −5 °C",
+      "C": "Chiller 10–15 °C; freezer −10 °C",
+      "D": "Chiller 0–5 °C; freezer 0 °C"
+     },
+     "explanation": "Chiller: 0–5 °C. Freezer: −18 °C or below."
+    },
+    "tr": {
+     "text": "Buzdolabı ve derin dondurucu için doğru saklama sıcaklıkları hangisidir?",
+     "options": {
+      "A": "Buzdolabı 0–5 °C; dondurucu −18 °C veya altı",
+      "B": "Buzdolabı 5–10 °C; dondurucu −5 °C",
+      "C": "Buzdolabı 10–15 °C; dondurucu −10 °C",
+      "D": "Buzdolabı 0–5 °C; dondurucu 0 °C"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Тоңазытқыш пен мұздатқыштың дұрыс сақтау температуралары қандай?",
+     "options": {
+      "A": "Тоңазытқыш 0–5 °C; мұздатқыш −18 °C немесе төмен",
+      "B": "Тоңазытқыш 5–10 °C; мұздатқыш −5 °C",
+      "C": "Тоңазытқыш 10–15 °C; мұздатқыш −10 °C",
+      "D": "Тоңазытқыш 0–5 °C; мұздатқыш 0 °C"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما درجات حرارة التخزين الصحيحة للثلاجة والمجمّد؟",
+     "options": {
+      "A": "الثلاجة 0–5 °م؛ المجمّد −18 °م أو أقل",
+      "B": "الثلاجة 5–10 °م؛ المجمّد −5 °م",
+      "C": "الثلاجة 10–15 °م؛ المجمّد −10 °م",
+      "D": "الثلاجة 0–5 °م؛ المجمّد 0 °م"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-QL-0002",
+   "area": "QUALITY",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Quality section (p.32–57)",
+   "tags": [
+    "quality",
+    "temperature"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Pishirilgandan keyin kotlet ichki haroratining minimal ko'rsatkichi qancha bo'lishi kerak?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": "Eng qalin joyini o'lchang: 75 °C yoki undan yuqori. 75 °C dan past bo'lsa – tashlang va pishirish sharoitlarini qayta tekshiring."
+    },
+    "ru": {
+     "text": "Какова минимальная внутренняя температура котлеты после приготовления?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "조리 후 패티/커틀릿의 최소 내부 온도는 얼마입니까?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "After cooking, what is the minimum internal temperature of a patty/cutlet?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": "Measure the thickest point: 75 °C or higher. Below 75 °C – discard and re-check cooking conditions."
+    },
+    "tr": {
+     "text": "Pişirme sonrası köfte/pane için asgari iç sıcaklık kaç derece olmalıdır?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Пісіргеннен кейін котлеттің ішкі температурасы кемінде қанша болуы керек?",
+     "options": {
+      "A": "55 °C",
+      "B": "65 °C",
+      "C": "75 °C",
+      "D": "90 °C"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما الحد الأدنى لدرجة الحرارة الداخلية للقطعة (الباتي/الكتلة) بعد الطهي؟",
+     "options": {
+      "A": "55 °م",
+      "B": "65 °م",
+      "C": "75 °م",
+      "D": "90 °م"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-QL-0003",
+   "area": "QUALITY",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Quality section (p.32–57)",
+   "tags": [
+    "quality",
+    "fryer"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Chuqur frityurdagi moy pishirish uchun qanday haroratda saqlanishi kerak?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": "Frityur moyi: 170 °C; kuniga ikki marta tekshiring."
+    },
+    "ru": {
+     "text": "При какой температуре нужно поддерживать масло во фритюре для жарки?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "튀김기 기름은 조리 시 몇 도로 유지해야 합니까?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "At what temperature should the deep-fryer oil be kept for cooking?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": "Fryer oil: 170 °C; check twice a day."
+    },
+    "tr": {
+     "text": "Fritöz yağı pişirme için hangi sıcaklıkta tutulmalıdır?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Фритюрдағы майды қуыру үшін қандай температурада ұстау керек?",
+     "options": {
+      "A": "150 °C",
+      "B": "170 °C",
+      "C": "190 °C",
+      "D": "210 °C"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "عند أي درجة حرارة يجب الحفاظ على زيت المقلاة العميقة أثناء الطهي؟",
+     "options": {
+      "A": "150 °م",
+      "B": "170 °م",
+      "C": "190 °م",
+      "D": "210 °م"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0004",
+   "area": "CLEANLINESS",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "hygiene",
+    "towels"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Oziq-ovqat bilan aloqada bo'ladigan yuzalar uchun qaysi rangdagi sochiq ishlatiladi?",
+     "options": {
+      "A": "Ko'k",
+      "B": "Sariq",
+      "C": "Yashil",
+      "D": "Pushti"
+     },
+     "explanation": "Pushti = oziq-ovqat bilan aloqada bo'ladigan yuzalar. Ko'k = aloqada bo'lmaydigan joylar."
+    },
+    "ru": {
+     "text": "Полотенца какого цвета используют для поверхностей, контактирующих с пищей?",
+     "options": {
+      "A": "Синие",
+      "B": "Жёлтые",
+      "C": "Зелёные",
+      "D": "Розовые"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "식품과 접촉하는 표면에는 어떤 색 타월을 사용합니까?",
+     "options": {
+      "A": "파란색",
+      "B": "노란색",
+      "C": "녹색",
+      "D": "분홍색"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "Which towel colour is used for surfaces that come into contact with food?",
+     "options": {
+      "A": "Blue",
+      "B": "Yellow",
+      "C": "Green",
+      "D": "Pink"
+     },
+     "explanation": "Pink = food-contact surfaces. Blue = non-food-contact areas."
+    },
+    "tr": {
+     "text": "Gıda ile temas eden yüzeyler için hangi renkte havlu kullanılır?",
+     "options": {
+      "A": "Mavi",
+      "B": "Sarı",
+      "C": "Yeşil",
+      "D": "Pembe"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Тағаммен жанасатын беттер үшін қандай түсті сүлгі қолданылады?",
+     "options": {
+      "A": "Көк",
+      "B": "Сары",
+      "C": "Жасыл",
+      "D": "Қызғылт"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما لون المنشفة المستخدمة للأسطح التي تلامس الطعام؟",
+     "options": {
+      "A": "أزرق",
+      "B": "أصفر",
+      "C": "أخضر",
+      "D": "وردي"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0005",
+   "area": "CLEANLINESS",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "food-safety",
+    "storage"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Xom go'sht, baliq va tuxum muzlatgichning qaysi javonida saqlanishi kerak?",
+     "options": {
+      "A": "Yuqori javon",
+      "B": "O'rta javon",
+      "C": "Pastki javon",
+      "D": "Istalgan javon"
+     },
+     "explanation": "Xom mahsulotlar pastki javonlarda, iste'molga tayyor mahsulotlar yuqori javonlarda saqlanadi — o'zaro ifloslanishning oldini olish uchun."
+    },
+    "ru": {
+     "text": "На какой полке холодильника следует хранить сырое мясо, рыбу и яйца?",
+     "options": {
+      "A": "Верхняя полка",
+      "B": "Средняя полка",
+      "C": "Нижняя полка",
+      "D": "Любая полка"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "생고기·생선·계란은 냉장고의 어느 선반에 보관해야 합니까?",
+     "options": {
+      "A": "위쪽 선반",
+      "B": "가운데 선반",
+      "C": "아래쪽 선반",
+      "D": "아무 선반"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "On which shelf of the refrigerator should raw meat/fish/eggs be stored?",
+     "options": {
+      "A": "Top shelf",
+      "B": "Middle shelf",
+      "C": "Bottom shelf",
+      "D": "Any shelf"
+     },
+     "explanation": "Raw items go on the lowest shelves; ready-to-eat items on the top shelves to prevent cross-contamination."
+    },
+    "tr": {
+     "text": "Çiğ et, balık ve yumurta buzdolabının hangi rafında saklanmalıdır?",
+     "options": {
+      "A": "Üst raf",
+      "B": "Orta raf",
+      "C": "Alt raf",
+      "D": "Herhangi bir raf"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Шикі ет, балық және жұмыртқа тоңазытқыштың қай сөресінде сақталуы керек?",
+     "options": {
+      "A": "Жоғарғы сөре",
+      "B": "Ортаңғы сөре",
+      "C": "Төменгі сөре",
+      "D": "Кез келген сөре"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "على أي رف في الثلاجة يجب تخزين اللحم والسمك والبيض النيئة؟",
+     "options": {
+      "A": "الرف العلوي",
+      "B": "الرف الأوسط",
+      "C": "الرف السفلي",
+      "D": "أي رف"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0006",
+   "area": "CLEANLINESS",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "food-safety",
+    "thawing"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Allaqachon eritilgan xomashyolarga nisbatan qaysi qoida amal qiladi?",
+     "options": {
+      "A": "Bir marta qayta muzlatish mumkin",
+      "B": "Hech qachon qayta muzlatib bo'lmaydi",
+      "C": "Sovuq bo'lsa, qayta muzlatish mumkin",
+      "D": "Faqat pishirilgandan keyin qayta muzlatish mumkin"
+     },
+     "explanation": "Eritilgan xomashyoni hech qachon qayta muzlatmang; standartga javob bermasa, tashlang."
+    },
+    "ru": {
+     "text": "Какое правило действует для уже размороженных ингредиентов?",
+     "options": {
+      "A": "Можно заморозить повторно один раз",
+      "B": "Повторно замораживать нельзя никогда",
+      "C": "Можно, если они ещё холодные",
+      "D": "Можно только после приготовления"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "이미 해동한 재료에 대한 규칙은 무엇입니까?",
+     "options": {
+      "A": "한 번은 다시 얼려도 된다",
+      "B": "절대 다시 얼리면 안 된다",
+      "C": "차가우면 다시 얼려도 된다",
+      "D": "조리 후에만 다시 얼릴 수 있다"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "What is the rule for ingredients that have already been thawed?",
+     "options": {
+      "A": "They may be refrozen once",
+      "B": "They must never be refrozen",
+      "C": "They may be refrozen if still cold",
+      "D": "They may be refrozen after cooking only"
+     },
+     "explanation": "Never refreeze thawed ingredients; discard if the standard is not met."
+    },
+    "tr": {
+     "text": "Çözdürülmüş malzemeler için kural nedir?",
+     "options": {
+      "A": "Bir kez tekrar dondurulabilir",
+      "B": "Asla tekrar dondurulmamalıdır",
+      "C": "Soğuksa tekrar dondurulabilir",
+      "D": "Yalnızca pişirildikten sonra dondurulabilir"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Еріп кеткен ингредиенттерге қандай ереже қолданылады?",
+     "options": {
+      "A": "Бір рет қайта мұздатуға болады",
+      "B": "Ешқашан қайта мұздатуға болмайды",
+      "C": "Суық болса, қайта мұздатуға болады",
+      "D": "Тек пісіргеннен кейін мұздатуға болады"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما القاعدة المتعلقة بالمكوّنات التي تم إذابتها بالفعل؟",
+     "options": {
+      "A": "يمكن إعادة تجميدها مرة واحدة",
+      "B": "لا يجوز إعادة تجميدها أبداً",
+      "C": "يمكن إعادة تجميدها إن كانت باردة",
+      "D": "يمكن إعادة تجميدها بعد الطهي فقط"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0007",
+   "area": "CLEANLINESS",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "food-safety",
+    "vegetables"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Xom salat bargi, piyoz va pomidorni ishlatishdan oldin qanday tartibda tayyorlash kerak?",
+     "options": {
+      "A": "Faqat bir marta suv bilan chayish",
+      "B": "Sochiq bilan artish",
+      "C": "Faqat 30 soniya dezinfeksiyalovchi vositaga ivitish",
+      "D": "3 marta yuvish, 5 daqiqa dezinfeksiya eritmasida ivitish, 3 marta chayish"
+     },
+     "explanation": "3 marta yuvish → 5 daqiqa dezinfeksiya → 3 marta chayish, so'ng yaxshilab suzish."
+    },
+    "ru": {
+     "text": "Какова правильная процедура обработки сырого салата, лука и помидоров перед использованием?",
+     "options": {
+      "A": "Один раз сполоснуть водой",
+      "B": "Протереть полотенцем",
+      "C": "Замочить в дезинфицирующем растворе только на 30 секунд",
+      "D": "Промыть 3 раза, выдержать в дезинфицирующем растворе 5 минут, сполоснуть 3 раза"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "사용 전 생야채(양상추·양파·토마토)의 올바른 처리 절차는 무엇입니까?",
+     "options": {
+      "A": "물로 한 번만 헹군다",
+      "B": "수건으로 닦는다",
+      "C": "소독액에 30초만 담근다",
+      "D": "3회 세척 후 소독액에 5분 담그고 3회 헹군다"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "What is the correct procedure for raw lettuce, onion and tomato before use?",
+     "options": {
+      "A": "Rinse once with water only",
+      "B": "Wipe with a towel",
+      "C": "Soak in disinfectant for 30 seconds only",
+      "D": "Wash 3 times, soak in disinfectant solution for 5 minutes, rinse 3 times"
+     },
+     "explanation": "Wash ×3 → disinfect 5 min → rinse ×3, then drain well."
+    },
+    "tr": {
+     "text": "Kullanım öncesi çiğ marul, soğan ve domates için doğru işlem hangisidir?",
+     "options": {
+      "A": "Yalnızca bir kez suyla durulamak",
+      "B": "Havluyla silmek",
+      "C": "Dezenfektanda yalnızca 30 saniye bekletmek",
+      "D": "3 kez yıkamak, dezenfektan çözeltisinde 5 dakika bekletmek, 3 kez durulamak"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Шикі салат жапырағын, пияз бен қызанақты қолданар алдында қалай өңдеу керек?",
+     "options": {
+      "A": "Тек бір рет сумен шаю",
+      "B": "Сүлгімен сүрту",
+      "C": "Дезинфекциялық ерітіндіде тек 30 секунд ұстау",
+      "D": "3 рет жуу, дезинфекциялық ерітіндіде 5 минут ұстау, 3 рет шаю"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما الإجراء الصحيح للخس والبصل والطماطم النيئة قبل الاستخدام؟",
+     "options": {
+      "A": "الشطف مرة واحدة بالماء فقط",
+      "B": "المسح بمنشفة",
+      "C": "النقع في المطهّر 30 ثانية فقط",
+      "D": "الغسل 3 مرات ثم النقع في محلول التعقيم 5 دقائق ثم الشطف 3 مرات"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0008",
+   "area": "CLEANLINESS",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "food-safety",
+    "storage"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Xomashyo va yordamchi materiallar poldan kamida qanday balandlikda saqlanishi shart?",
+     "options": {
+      "A": "15 sm",
+      "B": "5 sm",
+      "C": "0 sm (polda saqlash mumkin)",
+      "D": "1 m"
+     },
+     "explanation": "Xomashyo va yordamchi materiallarni poldan kamida 15 sm balandlikda saqlang."
+    },
+    "ru": {
+     "text": "На какой минимальной высоте от пола должны храниться продукты и материалы?",
+     "options": {
+      "A": "15 см",
+      "B": "5 см",
+      "C": "0 см (можно на полу)",
+      "D": "1 м"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "식재료와 부자재는 바닥에서 최소 얼마 높이에 보관해야 합니까?",
+     "options": {
+      "A": "15 cm",
+      "B": "5 cm",
+      "C": "0 cm (바닥에 두어도 됨)",
+      "D": "1 m"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "What is the minimum height above the floor at which ingredients and supplies must be stored?",
+     "options": {
+      "A": "15 cm",
+      "B": "5 cm",
+      "C": "0 cm (on the floor is fine)",
+      "D": "1 m"
+     },
+     "explanation": "Store ingredients and supplies at least 15 cm above the floor."
+    },
+    "tr": {
+     "text": "Malzemeler ve sarf malzemeleri yerden en az ne kadar yükseklikte saklanmalıdır?",
+     "options": {
+      "A": "15 cm",
+      "B": "5 cm",
+      "C": "0 cm (yerde saklanabilir)",
+      "D": "1 m"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Ингредиенттер мен жабдықтар еденнен кемінде қандай биіктікте сақталуы керек?",
+     "options": {
+      "A": "15 см",
+      "B": "5 см",
+      "C": "0 см (еденде сақтауға болады)",
+      "D": "1 м"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ما أقل ارتفاع عن الأرض يجب تخزين المكوّنات والمستلزمات عنده؟",
+     "options": {
+      "A": "15 سم",
+      "B": "5 سم",
+      "C": "0 سم (يمكن التخزين على الأرض)",
+      "D": "1 م"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-SV-0009",
+   "area": "SERVICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual — Service section (p.58–85)",
+   "tags": [
+    "service",
+    "greeting"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Mijozlarni kutib olishdagi «3 va 1 qoidasi» nimani anglatadi?",
+     "options": {
+      "A": "3 metrda ovoz chiqarib salomlashish, 1 metrda tabassum qilish",
+      "B": "Taxminan 3 metrda samimiy tabassum va yengil ta'zim; taxminan 1 metrda baland ovozda salomlashish",
+      "C": "Faqat peshtaxtada salomlashish",
+      "D": "Faqat mijoz birinchi gapirsa salomlashish"
+     },
+     "explanation": "~3 m: samimiy tabassum va yengil ta'zim. ~1 m: baland ovozda salomlashish."
+    },
+    "ru": {
+     "text": "О чём гласит «правило 3 и 1» при приветствии гостей?",
+     "options": {
+      "A": "Приветствовать вслух на 3 м, улыбаться на 1 м",
+      "B": "На расстоянии около 3 м — улыбка и лёгкий поклон; на расстоянии около 1 м — приветствие вслух",
+      "C": "Здороваться только у стойки",
+      "D": "Здороваться, только если гость заговорил первым"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "고객 인사의 '3과 1 규칙'은 무엇입니까?",
+     "options": {
+      "A": "3m에서 소리 내어 인사, 1m에서 미소",
+      "B": "약 3m에서 미소와 가벼운 목례, 약 1m에서 소리 내어 인사",
+      "C": "카운터에서만 인사",
+      "D": "고객이 먼저 말할 때만 인사"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "What does the '3 and 1 rule' for greeting customers say?",
+     "options": {
+      "A": "Greet aloud at 3 m, smile at 1 m",
+      "B": "Smile with a light bow at about 3 m; greet aloud at about 1 m",
+      "C": "Greet only at the counter",
+      "D": "Greet only if the customer speaks first"
+     },
+     "explanation": "At ~3 m: warm smile + light bow. At ~1 m: greet aloud."
+    },
+    "tr": {
+     "text": "Müşteri karşılamadaki '3 ve 1 kuralı' neyi ifade eder?",
+     "options": {
+      "A": "3 m'de sesli selam, 1 m'de gülümseme",
+      "B": "Yaklaşık 3 m'de gülümseme ve hafif eğilme; yaklaşık 1 m'de sesli selam",
+      "C": "Yalnızca kasada selam vermek",
+      "D": "Yalnızca müşteri önce konuşursa selam vermek"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Қонақты қарсы алудағы «3 және 1 ережесі» нені білдіреді?",
+     "options": {
+      "A": "3 м қашықтықта дауыстап амандасу, 1 м қашықтықта жымию",
+      "B": "Шамамен 3 м қашықтықта жылы жымию және жеңіл иілу; шамамен 1 м қашықтықта дауыстап амандасу",
+      "C": "Тек кассада амандасу",
+      "D": "Тек қонақ бірінші сөйлесе ғана амандасу"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "ماذا تنصّ «قاعدة 3 و1» لتحية العملاء؟",
+     "options": {
+      "A": "التحية بصوت عالٍ على بعد 3 أمتار والابتسامة على بعد متر",
+      "B": "ابتسامة وانحناءة خفيفة على بعد نحو 3 أمتار، والتحية بصوت عالٍ على بعد نحو متر",
+      "C": "التحية عند المنضدة فقط",
+      "D": "التحية فقط إذا بدأ العميل بالكلام"
+     },
+     "explanation": null
+    }
+   }
+  },
+  {
+   "code": "Q-CL-0010",
+   "area": "CLEANLINESS",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual — Cleanliness section (p.86–150)",
+   "tags": [
+    "hygiene",
+    "utensils"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "uz": {
+     "text": "Ishlatilayotgan pishirish asboblari qanchalik tez-tez almashtirilishi, yuvilishi va dezinfeksiya qilinishi kerak?",
+     "options": {
+      "A": "Har soatda",
+      "B": "Har 8 soatda",
+      "C": "Har 3 soatda",
+      "D": "Kuniga bir marta"
+     },
+     "explanation": "Ishlatilayotgan asboblar har 3 soatda almashtiriladi, yuviladi va dezinfeksiya qilinadi."
+    },
+    "ru": {
+     "text": "Как часто необходимо заменять, мыть и дезинфицировать используемые кухонные инструменты?",
+     "options": {
+      "A": "Каждый час",
+      "B": "Каждые 8 часов",
+      "C": "Каждые 3 часа",
+      "D": "Раз в день"
+     },
+     "explanation": null
+    },
+    "ko": {
+     "text": "사용 중인 조리 도구는 얼마나 자주 교체·세척·소독해야 합니까?",
+     "options": {
+      "A": "매 1시간",
+      "B": "매 8시간",
+      "C": "매 3시간",
+      "D": "하루에 한 번"
+     },
+     "explanation": null
+    },
+    "en": {
+     "text": "How often must the cooking utensils in use be replaced, washed and sanitised?",
+     "options": {
+      "A": "Every hour",
+      "B": "Every 8 hours",
+      "C": "Every 3 hours",
+      "D": "Once a day"
+     },
+     "explanation": "Utensils in use: replace, wash and sanitise every 3 hours."
+    },
+    "tr": {
+     "text": "Kullanılan pişirme ekipmanları ne sıklıkla değiştirilmeli, yıkanmalı ve dezenfekte edilmelidir?",
+     "options": {
+      "A": "Her saat",
+      "B": "Her 8 saatte",
+      "C": "Her 3 saatte",
+      "D": "Günde bir kez"
+     },
+     "explanation": null
+    },
+    "kk": {
+     "text": "Қолданылып жатқан ас үй құралдарын қаншалықты жиі ауыстыру, жуу және дезинфекциялау керек?",
+     "options": {
+      "A": "Әр сағат сайын",
+      "B": "Әр 8 сағат сайын",
+      "C": "Әр 3 сағат сайын",
+      "D": "Күніне бір рет"
+     },
+     "explanation": null
+    },
+    "ar": {
+     "text": "كم مرة يجب استبدال أدوات الطهي المستخدمة وغسلها وتعقيمها؟",
+     "options": {
+      "A": "كل ساعة",
+      "B": "كل 8 ساعات",
+      "C": "كل 3 ساعات",
+      "D": "مرة واحدة يومياً"
+     },
+     "explanation": null
+    }
+   }
+  }
+ ]
+}

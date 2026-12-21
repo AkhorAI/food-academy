@@ -1,0 +1,50 @@
+{
+  "name": "mom-touch-academy",
+  "private": true,
+  "version": "0.9.2",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:validate": "prisma validate",
+    "db:seed": "tsx prisma/seed.ts",
+    "demo:seed": "tsx scripts/demo-seed.ts",
+    "reminders": "tsx scripts/run-reminders.ts",
+    "content:check": "tsx scripts/check-content.ts",
+    "content:check-pack": "node scripts/check-pack.ts",
+    "content:import": "tsx scripts/import-manual.ts",
+    "questions:check": "node scripts/check-questions.ts",
+    "questions:import": "tsx scripts/import-questions.ts content/seed/question-bank.manual.json content/seed/question-bank.pilot.json",
+    "test": "node --test src/tests/security.test.ts src/tests/i18n.test.ts src/tests/org.test.ts src/tests/roles.test.ts src/tests/content.test.ts src/tests/quiz.test.ts src/tests/practical.test.ts src/tests/inspection.test.ts src/tests/analytics.test.ts",
+    "test:db": "node --test src/tests/db-isolation.test.ts src/tests/db-org.test.ts src/tests/db-people.test.ts src/tests/db-academy.test.ts src/tests/db-quiz.test.ts src/tests/db-practical.test.ts src/tests/db-inspection.test.ts src/tests/db-analytics.test.ts",
+    "db:harden": "prisma db execute --file prisma/sql/01_grants.sql && prisma db execute --file prisma/sql/02_rls.sql && prisma db execute --file prisma/sql/03_audit.sql && prisma db execute --file prisma/sql/04_invariants.sql",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.0.0",
+    "@prisma/client": "^6.0.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.23.0",
+    "qrcode": "^1.5.4",
+    "ioredis": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prisma": "^6.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/postcss": "^4.0.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

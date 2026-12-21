@@ -1,0 +1,1207 @@
+// Mom's Touch Academy & Standards Hub — Stage 1 database schema (PostgreSQL + Prisma)
+// Principles:
+//  * Learning history / audit data is NEVER deleted: rows are archived (archivedAt) or append-only.
+//  * Every restaurant-scoped row carries countryId (denormalised) -> cheap, enforceable data isolation (+ optional Postgres RLS).
+//  * Correct answers live only in QuestionOption.isCorrect and are never serialised to the client.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL") // runtime role: academy_app (no BYPASSRLS, no DDL)
+  directUrl = env("DIRECT_URL") // migrations / seed role: academy_owner
+}
+
+// ───────────────────────────── ENUMS ─────────────────────────────
+
+enum Lang {
+  uz
+  ru
+  ko
+  en
+  tr
+  kk
+  ar
+}
+
+enum TranslationStatus {
+  DRAFT
+  MACHINE
+  REVIEWED
+  APPROVED
+}
+
+enum Role {
+  OWNER
+  COUNTRY_CEO
+  REGIONAL_DIRECTOR
+  RESTAURANT_DIRECTOR
+  SHIFT_MANAGER
+  STAFF
+  CONTENT_AUTHOR
+  CONTENT_REVIEWER
+  TRAINING_MANAGER
+  QUALITY_MANAGER
+  AUDITOR
+}
+
+enum ScopeType {
+  GLOBAL
+  COUNTRY
+  REGION
+  RESTAURANT
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum QSCArea {
+  QUALITY
+  SERVICE
+  CLEANLINESS
+  PROFIT
+  PEOPLE
+  PROMOTION
+  GENERAL
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+  PDF
+  AUDIO
+  OTHER
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTI_CHOICE
+  TRUE_FALSE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+  ABANDONED
+}
+
+enum ProgressStatus {
+  LOCKED
+  AVAILABLE
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum AssignmentSource {
+  POSITION_AUTO
+  MANUAL
+}
+
+enum AssignmentStatus {
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  OVERDUE
+  CANCELLED
+}
+
+enum PracticalStatus {
+  ASSIGNED
+  SUBMITTED
+  PASSED
+  FAILED
+  RETRAINING
+}
+
+enum StandardType {
+  SOP
+  QSC
+  FOOD_SAFETY
+  CLEANING
+  PRODUCT_PREPARATION
+  SERVICE
+  EQUIPMENT
+}
+
+enum ChecklistType {
+  DAILY
+  OPENING
+  CLOSING
+  KITCHEN_INSPECTION
+  FOOD_SAFETY_INSPECTION
+  QSC_AUDIT
+  EQUIPMENT_INSPECTION
+}
+
+enum InspectionStatus {
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ItemResult {
+  PASS
+  FAIL
+  NOT_APPLICABLE
+}
+
+enum Severity {
+  MINOR
+  MAJOR
+  CRITICAL
+}
+
+enum CorrectiveStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  VERIFIED
+  OVERDUE
+}
+
+enum NotificationType {
+  NEW_LESSON
+  NEW_STANDARD
+  TEST_DEADLINE
+  CERTIFICATE_EXPIRING
+  TRAINING_INCOMPLETE
+  AUDIT_FINDING
+  APPROVAL_REQUIRED
+  SYSTEM
+}
+
+// ───────────────────── ORGANISATION (Owner → Country → Region → Restaurant) ─────────────────────
+
+model Country {
+  id           String   @id @default(cuid())
+  code         String   @unique // ISO 3166-1 alpha-2, e.g. UZ, KR
+  name         String
+  defaultLang  Lang     @default(en)
+  enabledLangs Lang[]
+  timezone     String   @default("UTC")
+  frozenAt     DateTime? // per-country freeze (set by Owner); mutations by non-owners are rejected while set
+  archivedAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  regions     Region[]
+  restaurants Restaurant[]
+  assignments RoleAssignment[]
+  employments Employment[]
+  standards   Standard[]
+  courses     Course[]
+}
+
+model Region {
+  id         String    @id @default(cuid())
+  countryId  String
+  name       String
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  country     Country      @relation(fields: [countryId], references: [id])
+  restaurants Restaurant[]
+  assignments RoleAssignment[]
+
+  @@unique([countryId, name])
+  @@index([countryId])
+}
+
+model Restaurant {
+  id         String    @id @default(cuid())
+  countryId  String
+  regionId   String
+  code       String    @unique
+  name       String
+  address    String?
+  openedAt   DateTime?
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  country Country @relation(fields: [countryId], references: [id])
+  region  Region  @relation(fields: [regionId], references: [id])
+
+  assignments RoleAssignment[]
+  employments Employment[]
+  inspections Inspection[]
+  practicals  PracticalAssessment[]
+
+  @@index([countryId])
+  @@index([regionId])
+}
+
+// ───────────────────────────── IDENTITY & ACCESS ─────────────────────────────
+
+model User {
+  id                 String     @id @default(cuid())
+  email              String     @unique
+  fullName           String
+  phone              String?
+  preferredLang      Lang       @default(en)
+  status             UserStatus @default(ACTIVE)
+  passwordHash       String // Argon2id (never plain text, never in source code)
+  passwordChangedAt  DateTime?
+  mustChangePassword Boolean    @default(false)
+  failedLogins       Int        @default(0)
+  lockedUntil        DateTime?
+  twoFactorEnabled   Boolean    @default(false)
+  archivedAt         DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  sessions      Session[]
+  twoFactor     TwoFactorSecret?
+  recoveryCodes RecoveryCode[]
+  invites       UserInvite[]
+  assignments   RoleAssignment[]
+  employments   Employment[]
+  notifications Notification[]
+  auditLogs     AuditLog[]
+
+  courseAssignments      Assignment[]           @relation("AssignmentUser")
+  courseAssignmentsMade  Assignment[]           @relation("AssignmentAssigner")
+  lessonProgress         LessonProgress[]
+  quizAttempts           QuizAttempt[]
+  certificates           Certificate[]
+  practicalsAsEmployee   PracticalAssessment[]  @relation("PracticalEmployee")
+  practicalsAsTrainer    PracticalAssessment[]  @relation("PracticalTrainer")
+  practicalsApproved     PracticalAssessment[]  @relation("PracticalApprover")
+  mediaUploaded          MediaAsset[]
+  standardsResponsible   StandardVersion[]      @relation("StandardResponsible")
+  standardApprovals      StandardApproval[]
+  standardAcks           StandardAck[]
+  inspectionsDone        Inspection[]
+  correctiveAssigned     CorrectiveAction[]     @relation("CorrectiveAssignee")
+  correctiveVerified     CorrectiveAction[]     @relation("CorrectiveVerifier")
+  lessonVersionsAuthored LessonVersion[]        @relation("LessonVersionAuthor")
+  lessonVersionsReviewed LessonVersion[]        @relation("LessonVersionReviewer")
+  freezeEvents           FreezeEvent[]
+
+  @@index([status])
+}
+
+/// Scope-based RBAC: a user holds one or more (role, scope) pairs.
+/// scopeKey = "<role>|<scopeType>|<scopeId or *>" is unique per user -> no duplicate grants.
+model RoleAssignment {
+  id           String    @id @default(cuid())
+  userId       String
+  role         Role
+  scopeType    ScopeType
+  countryId    String?
+  regionId     String?
+  restaurantId String?
+  scopeKey     String
+  grantedById  String?
+  createdAt    DateTime  @default(now())
+  revokedAt    DateTime?
+
+  user       User        @relation(fields: [userId], references: [id])
+  country    Country?    @relation(fields: [countryId], references: [id])
+  region     Region?     @relation(fields: [regionId], references: [id])
+  restaurant Restaurant? @relation(fields: [restaurantId], references: [id])
+
+  @@unique([userId, scopeKey])
+  @@index([userId])
+  @@index([countryId])
+  @@index([regionId])
+  @@index([restaurantId])
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  userId      String
+  tokenHash   String    @unique // SHA-256 of opaque session token; token itself only in HttpOnly cookie
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  mfaVerified Boolean   @default(false)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model TwoFactorSecret {
+  userId       String    @id
+  secretCipher String // AES-256-GCM encrypted TOTP secret (key from KMS / env, never in DB)
+  lastStep     BigInt? // last accepted TOTP time-step -> a code can never be replayed
+  confirmedAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model RecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+/// One-time invitation link (hash only stored). The invited user sets their own password; nobody ever sees it.
+model UserInvite {
+  id          String    @id @default(cuid())
+  userId      String
+  tokenHash   String    @unique
+  createdById String
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ip        String
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+// ───────────────────────────── POSITIONS & EMPLOYMENT ─────────────────────────────
+
+model Position {
+  id        String   @id @default(cuid())
+  code      String   @unique // CASHIER, PACKER, BEVERAGE, CUSTOMER_HELP, BURGER_BUILDER, GRILL, FRYER, SIDES, CONVEYOR, KITCHEN_LEADER, SHIFT_MANAGER ...
+  nameEn    String
+  isKitchen Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  employments        Employment[]
+  programs           ProgramTemplate[]
+  practicalTemplates PracticalTemplate[]
+}
+
+/// Employment history (hired / transferred / terminated). Nothing is deleted.
+model Employment {
+  id           String    @id @default(cuid())
+  userId       String
+  restaurantId String
+  countryId    String
+  positionId   String
+  hiredAt      DateTime
+  endedAt      DateTime?
+  endReason    String?
+  createdAt    DateTime  @default(now())
+
+  user       User       @relation(fields: [userId], references: [id])
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+  country    Country    @relation(fields: [countryId], references: [id])
+  position   Position   @relation(fields: [positionId], references: [id])
+
+  @@index([userId])
+  @@index([restaurantId])
+  @@index([countryId])
+}
+
+// ───────────────────────────── MEDIA ─────────────────────────────
+
+model MediaAsset {
+  id           String    @id @default(cuid())
+  kind         MediaKind
+  storageKey   String    @unique // S3-compatible object key
+  mimeType     String
+  sizeBytes    BigInt
+  sha256       String
+  originalName String?
+  uploadedById String?
+  countryId    String? // null = global asset
+  createdAt    DateTime  @default(now())
+
+  uploadedBy         User?                @relation(fields: [uploadedById], references: [id])
+  practicalEvidence  PracticalEvidence[]
+  inspectionEvidence InspectionEvidence[]
+
+  @@index([countryId])
+}
+
+// ───────────────────────────── ACADEMY: COURSES / MODULES / LESSONS ─────────────────────────────
+
+model Course {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  area         QSCArea       @default(GENERAL)
+  countryId    String? // null = global course
+  sourceRef    String? // e.g. "Store Operation Manual p.33-57"
+  fallbackLang Lang          @default(en)
+  status       ContentStatus @default(DRAFT)
+  sortOrder    Int           @default(0)
+  archivedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  country      Country?            @relation(fields: [countryId], references: [id])
+  translations CourseTranslation[]
+  modules      Module[]
+  programs     ProgramTemplate[]
+  assignments  Assignment[]
+  quizzes      Quiz[]
+  certificates Certificate[]
+
+  @@index([status])
+  @@index([countryId])
+}
+
+model CourseTranslation {
+  courseId    String
+  lang        Lang
+  title       String
+  description String?
+  status      TranslationStatus @default(DRAFT)
+  updatedAt   DateTime          @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, lang])
+}
+
+model Module {
+  id         String    @id @default(cuid())
+  courseId   String
+  slug       String
+  sortOrder  Int       @default(0)
+  archivedAt DateTime?
+
+  course       Course              @relation(fields: [courseId], references: [id])
+  translations ModuleTranslation[]
+  lessons      Lesson[]
+
+  @@unique([courseId, slug])
+  @@index([courseId])
+}
+
+model ModuleTranslation {
+  moduleId String
+  lang     Lang
+  title    String
+  status   TranslationStatus @default(DRAFT)
+
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@id([moduleId, lang])
+}
+
+model Lesson {
+  id               String    @id @default(cuid())
+  moduleId         String
+  slug             String
+  sortOrder        Int       @default(0)
+  isMandatory      Boolean   @default(true)
+  currentVersionId String?   @unique
+  archivedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  module         Module               @relation(fields: [moduleId], references: [id])
+  versions       LessonVersion[]      @relation("LessonVersions")
+  currentVersion LessonVersion?       @relation("LessonCurrentVersion", fields: [currentVersionId], references: [id])
+  requires       LessonPrerequisite[] @relation("LessonRequires")
+  requiredBy     LessonPrerequisite[] @relation("LessonRequiredBy")
+  progress       LessonProgress[]
+  quizzes        Quiz[]
+
+  @@unique([moduleId, slug])
+  @@index([moduleId])
+}
+
+/// "Next lesson opens only after the previous mandatory lesson is completed" — enforced server-side from this table.
+model LessonPrerequisite {
+  lessonId         String
+  requiresLessonId String
+
+  lesson   Lesson @relation("LessonRequires", fields: [lessonId], references: [id], onDelete: Cascade)
+  requires Lesson @relation("LessonRequiredBy", fields: [requiresLessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, requiresLessonId])
+}
+
+/// Every edit of published content creates a new immutable version.
+model LessonVersion {
+  id          String        @id @default(cuid())
+  lessonId    String
+  versionNo   Int
+  status      ContentStatus @default(DRAFT)
+  authorId    String?
+  reviewerId  String?
+  changeNote  String?
+  reviewNote  String?
+  submittedAt DateTime?
+  reviewedAt  DateTime?
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+
+  lesson       Lesson                     @relation("LessonVersions", fields: [lessonId], references: [id])
+  currentFor   Lesson?                    @relation("LessonCurrentVersion")
+  author       User?                      @relation("LessonVersionAuthor", fields: [authorId], references: [id])
+  reviewer     User?                      @relation("LessonVersionReviewer", fields: [reviewerId], references: [id])
+  translations LessonVersionTranslation[]
+  progress     LessonProgress[]
+
+  @@unique([lessonId, versionNo])
+}
+
+model LessonVersionTranslation {
+  lessonVersionId String
+  lang            Lang
+  title           String
+  /// Typed blocks: [{type:"text"|"image"|"video"|"pdf"|"audio"|"interactive", ...}]; media referenced by MediaAsset id
+  blocks          Json
+  status          TranslationStatus @default(DRAFT)
+  updatedAt       DateTime          @updatedAt
+
+  lessonVersion LessonVersion @relation(fields: [lessonVersionId], references: [id], onDelete: Cascade)
+
+  @@id([lessonVersionId, lang])
+}
+
+// ───────────────────────────── PROGRAMS, ASSIGNMENTS, PROGRESS ─────────────────────────────
+
+/// Position → course mapping: users get these courses automatically when hired / transferred.
+model ProgramTemplate {
+  id          String  @id @default(cuid())
+  positionId  String
+  courseId    String
+  sortOrder   Int     @default(0)
+  isMandatory Boolean @default(true)
+  dueInDays   Int?
+
+  position Position @relation(fields: [positionId], references: [id])
+  course   Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([positionId, courseId])
+}
+
+model Assignment {
+  id           String           @id @default(cuid())
+  userId       String
+  courseId     String
+  assignedById String?
+  source       AssignmentSource
+  status       AssignmentStatus @default(ASSIGNED)
+  dueAt        DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime         @default(now())
+
+  user       User   @relation("AssignmentUser", fields: [userId], references: [id])
+  assignedBy User?  @relation("AssignmentAssigner", fields: [assignedById], references: [id])
+  course     Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+  @@index([status, dueAt])
+}
+
+model LessonProgress {
+  id              String         @id @default(cuid())
+  userId          String
+  lessonId        String
+  lessonVersionId String
+  status          ProgressStatus @default(AVAILABLE)
+  startedAt       DateTime?
+  completedAt     DateTime?
+  secondsSpent    Int            @default(0)
+  lastBeatAt      DateTime?
+
+  user          User          @relation(fields: [userId], references: [id])
+  lesson        Lesson        @relation(fields: [lessonId], references: [id])
+  lessonVersion LessonVersion @relation(fields: [lessonVersionId], references: [id])
+
+  @@unique([userId, lessonId])
+  @@index([userId, status])
+}
+
+// ───────────────────────────── TESTING ─────────────────────────────
+
+model Question {
+  id         String        @id @default(cuid())
+  code       String        @unique // stable external id, e.g. "Q-FS-0001"
+  area       QSCArea
+  type       QuestionType  @default(SINGLE_CHOICE)
+  difficulty Int           @default(1) // 1..3
+  tags       String[]
+  sourceRef  String? // manual reference for traceability
+  status     ContentStatus @default(DRAFT)
+  countryId  String? // null = global question
+  createdById  String?
+  reviewedById String?
+  archivedAt DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  translations     QuestionTranslation[]
+  options          QuestionOption[]
+  quizQuestions    QuizQuestion[]
+  attemptQuestions AttemptQuestion[]
+
+  @@index([area, status])
+}
+
+model QuestionTranslation {
+  questionId  String
+  lang        Lang
+  text        String
+  explanation String? // shown only after the attempt is submitted
+  status      TranslationStatus @default(DRAFT)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, lang])
+}
+
+model QuestionOption {
+  id         String  @id @default(cuid())
+  questionId String
+  key        String // stable key "A".."D" across languages
+  isCorrect  Boolean // SERVER-ONLY. Never selected into any client-facing DTO until the attempt is submitted.
+  sortOrder  Int     @default(0)
+
+  question     Question              @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  translations OptionTranslation[]
+  answers      AttemptAnswerOption[]
+
+  @@unique([questionId, key])
+}
+
+model OptionTranslation {
+  optionId String
+  lang     Lang
+  text     String
+
+  option QuestionOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@id([optionId, lang])
+}
+
+model Quiz {
+  id                String        @id @default(cuid())
+  courseId          String?
+  lessonId          String?
+  code              String        @unique
+  passScorePct      Int           @default(80)
+  timeLimitSec      Int?
+  maxAttempts       Int?
+  questionCount     Int?
+  shuffleQuestions  Boolean       @default(true)
+  shuffleOptions    Boolean       @default(true)
+  retakeCooldownSec Int           @default(0)
+  isFinalExam       Boolean       @default(false)
+  certValidityMonths Int?
+  countryId         String?
+  status            ContentStatus @default(DRAFT)
+  createdAt         DateTime      @default(now())
+
+  course       Course?        @relation(fields: [courseId], references: [id])
+  lesson       Lesson?        @relation(fields: [lessonId], references: [id])
+  questions    QuizQuestion[]
+  attempts     QuizAttempt[]
+  certificates Certificate[]
+
+  @@index([courseId])
+  @@index([lessonId])
+}
+
+model QuizQuestion {
+  quizId     String
+  questionId String
+  weight     Int    @default(1)
+  sortOrder  Int    @default(0)
+
+  quiz     Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@id([quizId, questionId])
+}
+
+model QuizAttempt {
+  id          String        @id @default(cuid())
+  quizId      String
+  userId      String
+  attemptNo   Int
+  lang        Lang
+  status      AttemptStatus @default(IN_PROGRESS)
+  shuffleSeed String
+  startedAt   DateTime      @default(now())
+  deadlineAt  DateTime?
+  submittedAt DateTime?
+  scorePct    Decimal?      @db.Decimal(5, 2)
+  passed      Boolean?
+
+  quiz        Quiz              @relation(fields: [quizId], references: [id])
+  user        User              @relation(fields: [userId], references: [id])
+  questions   AttemptQuestion[]
+  certificate Certificate?
+
+  @@unique([quizId, userId, attemptNo])
+  @@index([userId, quizId])
+}
+
+/// Snapshot of the exact question order and option order shown in this attempt.
+model AttemptQuestion {
+  id           String   @id @default(cuid())
+  attemptId    String
+  questionId   String
+  position     Int
+  optionOrder  String[] // option ids, shuffled per attempt
+  isCorrect    Boolean? // set server-side on submit
+  timeSpentSec Int?
+
+  attempt  QuizAttempt           @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question              @relation(fields: [questionId], references: [id])
+  selected AttemptAnswerOption[]
+
+  @@unique([attemptId, position])
+  @@index([questionId, isCorrect]) // wrong-question analytics
+}
+
+model AttemptAnswerOption {
+  attemptQuestionId String
+  optionId          String
+
+  attemptQuestion AttemptQuestion @relation(fields: [attemptQuestionId], references: [id], onDelete: Cascade)
+  option          QuestionOption  @relation(fields: [optionId], references: [id])
+
+  @@id([attemptQuestionId, optionId])
+}
+
+model Certificate {
+  id           String    @id @default(cuid())
+  number       String    @unique
+  userId       String
+  courseId     String
+  attemptId    String?   @unique
+  quizId       String?
+  issuedAt     DateTime  @default(now())
+  expiresAt    DateTime?
+  revokedAt    DateTime?
+  revokeReason String?
+
+  user    User         @relation(fields: [userId], references: [id])
+  course  Course       @relation(fields: [courseId], references: [id])
+  attempt QuizAttempt? @relation(fields: [attemptId], references: [id])
+  quiz    Quiz?        @relation(fields: [quizId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ───────────────────────────── PRACTICAL TRAINING ─────────────────────────────
+
+model PracticalTemplate {
+  id         String        @id @default(cuid())
+  code       String        @unique
+  area       QSCArea
+  positionId String?
+  sourceRef  String?
+  status     ContentStatus @default(DRAFT)
+  countryId  String? // null = global template
+  createdById String?
+  passPct    Int           @default(80)
+  evidenceRequired Boolean @default(true)
+
+  position     Position?                      @relation(fields: [positionId], references: [id])
+  translations PracticalTemplateTranslation[]
+  criteria     PracticalCriterion[]
+  assessments  PracticalAssessment[]
+}
+
+model PracticalTemplateTranslation {
+  templateId  String
+  lang        Lang
+  title       String
+  instruction String?
+
+  template PracticalTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@id([templateId, lang])
+}
+
+model PracticalCriterion {
+  id         String  @id @default(cuid())
+  templateId String
+  sortOrder  Int     @default(0)
+  maxScore   Int     @default(1)
+  isCritical Boolean @default(false) // failing a critical criterion fails the whole assessment
+
+  template     PracticalTemplate               @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  translations PracticalCriterionTranslation[]
+  results      PracticalCriterionResult[]
+}
+
+model PracticalCriterionTranslation {
+  criterionId String
+  lang        Lang
+  text        String
+
+  criterion PracticalCriterion @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  @@id([criterionId, lang])
+}
+
+/// Practical results are stored separately from theory results (QuizAttempt).
+model PracticalAssessment {
+  id           String          @id @default(cuid())
+  templateId   String
+  employeeId   String
+  trainerId    String
+  restaurantId String
+  countryId    String
+  status       PracticalStatus @default(ASSIGNED)
+  scorePct     Decimal?        @db.Decimal(5, 2)
+  attemptNo    Int             @default(1)
+  comment      String?
+  reviewComment String?
+  submittedAt  DateTime?
+  approvedById String?
+  approvedAt   DateTime?
+  createdAt    DateTime        @default(now())
+
+  template   PracticalTemplate          @relation(fields: [templateId], references: [id])
+  employee   User                       @relation("PracticalEmployee", fields: [employeeId], references: [id])
+  trainer    User                       @relation("PracticalTrainer", fields: [trainerId], references: [id])
+  approver   User?                      @relation("PracticalApprover", fields: [approvedById], references: [id])
+  restaurant Restaurant                 @relation(fields: [restaurantId], references: [id])
+  criteria   PracticalCriterionResult[]
+  evidence   PracticalEvidence[]
+
+  @@unique([employeeId, templateId, attemptNo])
+  @@index([employeeId, status])
+  @@index([restaurantId])
+  @@index([countryId])
+}
+
+model PracticalCriterionResult {
+  assessmentId String
+  criterionId  String
+  score        Int
+  passed       Boolean
+  note         String?
+
+  assessment PracticalAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  criterion  PracticalCriterion  @relation(fields: [criterionId], references: [id])
+
+  @@id([assessmentId, criterionId])
+}
+
+model PracticalEvidence {
+  assessmentId String
+  mediaId      String
+
+  assessment PracticalAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  media      MediaAsset          @relation(fields: [mediaId], references: [id])
+
+  @@id([assessmentId, mediaId])
+}
+
+// ───────────────────────────── STANDARDS HUB ─────────────────────────────
+
+model Standard {
+  id         String       @id @default(cuid())
+  code       String       @unique // e.g. "FS-TEMP-001"
+  type       StandardType
+  area       QSCArea      @default(GENERAL)
+  countryId  String? // null = global standard
+  sourceRef  String?
+  archivedAt DateTime?
+  createdAt  DateTime     @default(now())
+
+  country  Country?          @relation(fields: [countryId], references: [id])
+  versions StandardVersion[]
+
+  @@index([type])
+  @@index([countryId])
+}
+
+model StandardVersion {
+  id            String        @id @default(cuid())
+  standardId    String
+  versionNo     Int
+  status        ContentStatus @default(DRAFT)
+  effectiveFrom DateTime?
+  effectiveTo   DateTime?
+  responsibleId String
+  authorId      String?
+  changeNote    String?
+  createdAt     DateTime      @default(now())
+
+  acks         StandardAck[]
+  standard     Standard                     @relation(fields: [standardId], references: [id])
+  responsible  User                         @relation("StandardResponsible", fields: [responsibleId], references: [id])
+  translations StandardVersionTranslation[]
+  approvals    StandardApproval[]
+
+  @@unique([standardId, versionNo])
+}
+
+model StandardVersionTranslation {
+  standardVersionId String
+  lang              Lang
+  title             String
+  body              Json // typed blocks, same format as lesson blocks
+  status            TranslationStatus @default(DRAFT)
+
+  standardVersion StandardVersion @relation(fields: [standardVersionId], references: [id], onDelete: Cascade)
+
+  @@id([standardVersionId, lang])
+}
+
+/// A reader confirms they have read the current version ("distribution" proof).
+model StandardAck {
+  standardVersionId String
+  userId            String
+  ackedAt           DateTime @default(now())
+
+  standardVersion StandardVersion @relation(fields: [standardVersionId], references: [id])
+  user            User            @relation(fields: [userId], references: [id])
+
+  @@id([standardVersionId, userId])
+  @@index([userId])
+}
+
+/// Full approval history (never edited, only appended).
+model StandardApproval {
+  id                String   @id @default(cuid())
+  standardVersionId String
+  approverId        String
+  decision          String // SUBMITTED | APPROVED | REJECTED | PUBLISHED | WITHDRAWN
+  comment           String?
+  decidedAt         DateTime @default(now())
+
+  standardVersion StandardVersion @relation(fields: [standardVersionId], references: [id])
+  approver        User            @relation(fields: [approverId], references: [id])
+
+  @@index([standardVersionId])
+}
+
+// ───────────────────────────── AUDIT & INSPECTION ─────────────────────────────
+
+model ChecklistTemplate {
+  id        String        @id @default(cuid())
+  code      String        @unique
+  type      ChecklistType
+  area      QSCArea       @default(GENERAL)
+  countryId String?
+  status    ContentStatus @default(DRAFT)
+  sourceRef String?
+  createdAt DateTime      @default(now())
+  createdById String?
+  passPct     Int         @default(90)
+  evidenceOnFail Boolean  @default(true)
+
+  translations ChecklistTemplateTranslation[]
+  items       ChecklistItem[]
+  inspections Inspection[]
+}
+
+model ChecklistTemplateTranslation {
+  templateId  String
+  lang        Lang
+  title       String
+  instruction String?
+
+  template ChecklistTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@id([templateId, lang])
+}
+
+model ChecklistItem {
+  id                 String   @id @default(cuid())
+  templateId         String
+  sortOrder          Int      @default(0)
+  maxScore           Int      @default(1)
+  severityIfFail     Severity @default(MINOR)
+  isMandatoryControl Boolean  @default(false) // any failure fails the audit (e.g. expired ingredients, oil acid value)
+
+  template     ChecklistTemplate          @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  translations ChecklistItemTranslation[]
+  results      InspectionItemResult[]
+
+  @@index([templateId])
+}
+
+model ChecklistItemTranslation {
+  itemId   String
+  lang     Lang
+  text     String
+  guidance String?
+
+  item ChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, lang])
+}
+
+model Inspection {
+  id           String           @id @default(cuid())
+  templateId   String
+  restaurantId String
+  countryId    String
+  inspectorId  String
+  status       InspectionStatus @default(IN_PROGRESS)
+  scorePct     Decimal?         @db.Decimal(5, 2)
+  passed       Boolean?
+  startedAt    DateTime         @default(now())
+  completedAt  DateTime?
+
+  template   ChecklistTemplate     @relation(fields: [templateId], references: [id])
+  restaurant Restaurant            @relation(fields: [restaurantId], references: [id])
+  inspector  User                  @relation(fields: [inspectorId], references: [id])
+  results    InspectionItemResult[]
+
+  @@index([restaurantId, startedAt])
+  @@index([countryId])
+}
+
+model InspectionItemResult {
+  id            String     @id @default(cuid())
+  inspectionId  String
+  itemId        String
+  result        ItemResult
+  score         Int        @default(0)
+  note          String?
+  responsibleId String?
+
+  inspection Inspection            @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+  item       ChecklistItem         @relation(fields: [itemId], references: [id])
+  evidence   InspectionEvidence[]
+  corrective CorrectiveAction?
+
+  @@unique([inspectionId, itemId])
+}
+
+model InspectionEvidence {
+  resultId String
+  mediaId  String
+
+  result InspectionItemResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  media  MediaAsset           @relation(fields: [mediaId], references: [id])
+
+  @@id([resultId, mediaId])
+}
+
+/// Created automatically (same DB transaction) whenever an inspection item FAILS.
+model CorrectiveAction {
+  id           String           @id @default(cuid())
+  resultId     String           @unique
+  restaurantId String
+  countryId    String
+  severity     Severity
+  description  String
+  assigneeId   String?
+  dueAt        DateTime?
+  status       CorrectiveStatus @default(OPEN)
+  resolvedAt   DateTime?
+  verifiedById String?
+  verifiedAt   DateTime?
+  createdAt    DateTime         @default(now())
+  resolvedById   String?
+  resolutionNote String?
+  reopenReason   String?
+
+  result   InspectionItemResult @relation(fields: [resultId], references: [id])
+  assignee User?                @relation("CorrectiveAssignee", fields: [assigneeId], references: [id])
+  verifier User?                @relation("CorrectiveVerifier", fields: [verifiedById], references: [id])
+
+  @@index([restaurantId, status])
+  @@index([countryId])
+  @@index([dueAt])
+}
+
+// ───────────────────────────── NOTIFICATIONS / SYSTEM / AUDIT LOG ─────────────────────────────
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, readAt])
+}
+
+/// Global Freeze Mode / emergency kill-switch (single row id = 1).
+model SystemControl {
+  id           Int      @id @default(1)
+  globalFreeze Boolean  @default(false)
+  killSwitch   Boolean  @default(false)
+  reason       String?
+  updatedAt    DateTime @updatedAt
+}
+
+model FreezeEvent {
+  id        String    @id @default(cuid())
+  scopeType ScopeType
+  countryId String?
+  enabled   Boolean
+  reason    String
+  actorId   String
+  createdAt DateTime  @default(now())
+
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+}
+
+/// Append-only. Production DB role has INSERT/SELECT only on this table (no UPDATE/DELETE).
+/// hash = sha256(prevHash + canonical(row)) gives tamper evidence.
+model AuditLog {
+  id           BigInt   @id @default(autoincrement())
+  actorId      String?
+  action       String // e.g. "country.create", "role.grant", "quiz.submit"
+  entityType   String
+  entityId     String?
+  countryId    String?
+  restaurantId String?
+  ip           String?
+  userAgent    String?
+  before       Json?
+  after        Json?
+  prevHash     String?
+  hash         String
+  createdAt    DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([countryId, createdAt])
+}
+
+model UiTranslation {
+  key    String
+  lang   Lang
+  value  String
+  status TranslationStatus @default(DRAFT)
+
+  @@id([key, lang])
+}
