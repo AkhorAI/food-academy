@@ -250,7 +250,7 @@ model Restaurant {
 
 model User {
   id                 String     @id @default(cuid())
-  email              String     @unique
+  username              String     @unique
   fullName           String
   phone              String?
   preferredLang      Lang       @default(en)
@@ -380,12 +380,12 @@ model UserInvite {
 
 model LoginAttempt {
   id        String   @id @default(cuid())
-  email     String
+  username     String
   ip        String
   success   Boolean
   createdAt DateTime @default(now())
 
-  @@index([email, createdAt])
+  @@index([username, createdAt])
   @@index([ip, createdAt])
 }
 

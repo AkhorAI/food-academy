@@ -8,15 +8,16 @@ const prisma = new PrismaClient({ datasourceUrl: process.env.DIRECT_URL });
 const LANGS = ["uz", "ru", "ko", "en", "tr", "kk", "ar"] as const;
 
 async function bootstrapOwner() {
-  const email = process.env.BOOTSTRAP_OWNER_EMAIL;
+  const username = process.env.BOOTSTRAP_OWNER_USERNAME?.trim().toLowerCase();
   const password = process.env.BOOTSTRAP_OWNER_PASSWORD;
-  if (!email || !password) { console.log("Owner bootstrap skipped (env not set)."); return; }
+  if (!username || !password) { console.log("Owner bootstrap skipped (env not set)."); return; }
+  if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(username)) throw new Error("BOOTSTRAP_OWNER_USERNAME: 3-40 chars, a-z 0-9 . _ - (e.g. shams_surasi)");
   if (password.length < 14) throw new Error("BOOTSTRAP_OWNER_PASSWORD must be at least 14 characters");
   const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1 }); // Argon2id
   const user = await prisma.user.upsert({
-    where: { email },
+    where: { username },
     update: {},
-    create: { email, fullName: "Platform Owner", passwordHash, mustChangePassword: true, preferredLang: "en" },
+    create: { username, fullName: "Platform Owner", passwordHash, mustChangePassword: true, preferredLang: "en" },
   });
   await prisma.roleAssignment.upsert({
     where: { userId_scopeKey: { userId: user.id, scopeKey: "OWNER|GLOBAL|*" } },
@@ -25,7 +26,7 @@ async function bootstrapOwner() {
   });
   await prisma.systemControl.upsert({ where: { id: 1 }, update: {}, create: { id: 1 } });
   await prisma.$queryRaw`SELECT audit_append(${user.id}, ${"owner.bootstrap"}, ${"User"}, ${user.id}, ${null}, ${null}, ${"seed"}, ${null}, ${null}::jsonb, ${null}::jsonb)`;
-  console.log("Owner ready:", email, "(password change + 2FA enrolment forced at first login)");
+  console.log("Owner ready:", username, "(password change + 2FA enrolment forced at first login)");
 }
 
 async function seedPositions() {
