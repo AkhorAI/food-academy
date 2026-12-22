@@ -16,9 +16,9 @@ const PASSWORD = process.env.DEMO_PASSWORD ?? "Lantern-Harbor-Maple-2026!";
 const meta = { ip: "127.0.0.1", userAgent: "demo-seed" };
 const day = 86400000;
 
-async function mk(email: string, fullName: string, role: string, scopeType: string, ids: { countryId?: string; regionId?: string; restaurantId?: string }, lang = "uz") {
+async function mk(username: string, fullName: string, role: string, scopeType: string, ids: { countryId?: string; regionId?: string; restaurantId?: string }, lang = "uz") {
   const passwordHash = await hash(PASSWORD, { memoryCost: 19456, timeCost: 2, parallelism: 1 });
-  const u = await db.user.upsert({ where: { email }, update: {}, create: { email, fullName, passwordHash, mustChangePassword: false, preferredLang: lang as never } });
+  const u = await db.user.upsert({ where: { username }, update: {}, create: { username, fullName, passwordHash, mustChangePassword: false, preferredLang: lang as never } });
   const scopeKey = `${role}|${scopeType}|${ids.restaurantId ?? ids.regionId ?? ids.countryId ?? "*"}`;
   await db.roleAssignment.upsert({ where: { userId_scopeKey: { userId: u.id, scopeKey } }, update: {}, create: { userId: u.id, role: role as never, scopeType: scopeType as never, countryId: ids.countryId, regionId: ids.regionId, restaurantId: ids.restaurantId, scopeKey } });
   const grant = { role, scopeType, countryId: ids.countryId ?? null, regionId: ids.regionId ?? null, restaurantId: ids.restaurantId ?? null };
@@ -33,15 +33,15 @@ async function main() {
   const rest = await db.restaurant.upsert({ where: { code: "UZ-TSH01" }, update: {}, create: { countryId: country.id, regionId: region.id, code: "UZ-TSH01", name: "Mom's Touch Chilonzor", address: "Chilonzor, Tashkent" } });
   const R = { countryId: country.id, regionId: region.id, restaurantId: rest.id }; const C = { countryId: country.id };
 
-  const author = await mk("author@demo.test", "Dilnoza Rahimova", "CONTENT_AUTHOR", "GLOBAL", {}, "en");
-  const reviewer = await mk("reviewer@demo.test", "Timur Yusupov", "CONTENT_REVIEWER", "GLOBAL", {}, "en");
-  const qm = await mk("quality@demo.test", "Madina Ergasheva", "QUALITY_MANAGER", "COUNTRY", C, "en");
-  const ceo = await mk("ceo@demo.test", "Rustam Karimov", "COUNTRY_CEO", "COUNTRY", C, "ru");
-  const director = await mk("director@demo.test", "Aziza Nazarova", "RESTAURANT_DIRECTOR", "RESTAURANT", R, "uz");
-  const manager = await mk("manager@demo.test", "Jasur Alimov", "SHIFT_MANAGER", "RESTAURANT", R, "uz");
-  const staff = await mk("staff@demo.test", "Malika Tursunova", "STAFF", "RESTAURANT", R, "uz");
-  const staff2 = await mk("staff2@demo.test", "Sardor Ismoilov", "STAFF", "RESTAURANT", R, "uz");
-  const staff3 = await mk("staff3@demo.test", "Nilufar Saidova", "STAFF", "RESTAURANT", R, "uz");
+  const author = await mk("author", "Dilnoza Rahimova", "CONTENT_AUTHOR", "GLOBAL", {}, "en");
+  const reviewer = await mk("reviewer", "Timur Yusupov", "CONTENT_REVIEWER", "GLOBAL", {}, "en");
+  const qm = await mk("quality", "Madina Ergasheva", "QUALITY_MANAGER", "COUNTRY", C, "en");
+  const ceo = await mk("ceo", "Rustam Karimov", "COUNTRY_CEO", "COUNTRY", C, "ru");
+  const director = await mk("director", "Aziza Nazarova", "RESTAURANT_DIRECTOR", "RESTAURANT", R, "uz");
+  const manager = await mk("manager", "Jasur Alimov", "SHIFT_MANAGER", "RESTAURANT", R, "uz");
+  const staff = await mk("staff", "Malika Tursunova", "STAFF", "RESTAURANT", R, "uz");
+  const staff2 = await mk("staff2", "Sardor Ismoilov", "STAFF", "RESTAURANT", R, "uz");
+  const staff3 = await mk("staff3", "Nilufar Saidova", "STAFF", "RESTAURANT", R, "uz");
   for (const [u, p] of [[director, cashier], [manager, grill], [staff, cashier], [staff2, grill], [staff3, cashier]] as const)
     if (!(await db.employment.findFirst({ where: { userId: u.u.id, endedAt: null } }))) await db.employment.create({ data: { userId: u.u.id, restaurantId: rest.id, countryId: country.id, positionId: p.id, hiredAt: new Date(Date.now() - 200 * day) } });
 
