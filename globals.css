@@ -1,0 +1,5 @@
+@import "tailwindcss";
+:root { --brand:#f5a800; --on-brand:#2b1a0e; --bg:#fffaf0; --card:#ffffff; --ink:#2b1a0e; --muted:#7a6552; --line:#e8dcc8; --hover:#fdf1d6; }
+:root[data-theme="dark"] { --bg:#1b120a; --card:#26190f; --ink:#f6ead8; --muted:#b9a58f; --line:#3d2a1a; --hover:#33220f; }
+html, body { background: var(--bg); color: var(--ink); }
+body { font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans KR", sans-serif; }
