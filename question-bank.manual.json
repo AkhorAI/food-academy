@@ -1,0 +1,1057 @@
+{
+ "note": "Drafted from the manual's own statements; sourceRef gives the page. Imported as DRAFT: needs human review before use.",
+ "questions": [
+  {
+   "code": "Q-FS-M01",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.102",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "How full may a refrigerator or freezer be kept so that air can circulate?",
+     "explanation": "Do not block the cooling fans and keep storage at 70–80% of the volume or less.",
+     "options": {
+      "A": "70–80% of total volume or less",
+      "B": "95% of total volume",
+      "C": "Completely full",
+      "D": "50% only in summer"
+     }
+    },
+    "uz": {
+     "text": "Havo aylanishi uchun muzlatgich yoki muzlatkichni qanchagacha to'ldirish mumkin?",
+     "explanation": "Sovutish ventilyatorlarini to'smang va hajmning 70–80% yoki undan kamini ishlating.",
+     "options": {
+      "A": "Umumiy hajmning 70–80% yoki undan kam",
+      "B": "Umumiy hajmning 95%",
+      "C": "Butunlay to'la",
+      "D": "Faqat yozda 50%"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M02",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.102",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Where in the refrigerator should raw meat (patties, chicken) and thawed ingredients be stored?",
+     "explanation": "High-contamination-risk items go at the bottom, prepped vegetables and sauces at the top.",
+     "options": {
+      "A": "Top shelf",
+      "B": "Bottom shelf",
+      "C": "Next to the door",
+      "D": "Anywhere, if covered"
+     }
+    },
+    "uz": {
+     "text": "Xom go'sht (kotlet, tovuq) va eritilgan mahsulotlar muzlatgichning qayerida saqlanadi?",
+     "explanation": "Ifloslanish xavfi yuqori mahsulotlar pastda, tayyorlangan sabzavot va souslar yuqorida saqlanadi.",
+     "options": {
+      "A": "Yuqori javon",
+      "B": "Pastki javon",
+      "C": "Eshik yonida",
+      "D": "Yopiq bo'lsa, istalgan joyda"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M03",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.104",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What is the standard for thawing in a refrigerator?",
+     "explanation": "Refrigerator thawing: 5°C or below, within 24 hours.",
+     "options": {
+      "A": "At 10°C or below within 48 hours",
+      "B": "At room temperature within 12 hours",
+      "C": "At 5°C or below within 24 hours",
+      "D": "At 0°C within 72 hours"
+     }
+    },
+    "uz": {
+     "text": "Muzlatgichda eritishning standarti qanday?",
+     "explanation": "Muzlatgichda eritish: 5°C yoki past, 24 soat ichida.",
+     "options": {
+      "A": "10°C yoki past, 48 soat ichida",
+      "B": "Xona haroratida, 12 soat ichida",
+      "C": "5°C yoki past, 24 soat ichida",
+      "D": "0°C da, 72 soat ichida"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M04",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.104",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "How must ingredients be thawed under running water?",
+     "explanation": "Use cold running water, within 4 hours. Do not thaw by submerging in standing water.",
+     "options": {
+      "A": "Under cold running water within 4 hours",
+      "B": "In standing water overnight",
+      "C": "Under hot running water within 1 hour",
+      "D": "Under running water for up to 24 hours"
+     }
+    },
+    "uz": {
+     "text": "Oqar suvda mahsulotlar qanday eritiladi?",
+     "explanation": "Sovuq oqar suvdan foydalaning, 4 soat ichida. Tinch suvga botirib eritmang.",
+     "options": {
+      "A": "Sovuq oqar suv ostida, 4 soat ichida",
+      "B": "Tinch suvda tun bo'yi",
+      "C": "Issiq oqar suv ostida, 1 soat ichida",
+      "D": "Oqar suv ostida 24 soatgacha"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M05",
+   "area": "CLEANLINESS",
+   "type": "TRUE_FALSE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.104",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Raw materials that have already been thawed may be refrozen if they still look fresh.",
+     "explanation": "Never refreeze thawed raw materials.",
+     "options": {
+      "A": "True",
+      "B": "False"
+     }
+    },
+    "uz": {
+     "text": "Bir marta eritilgan xom ashyoni, agar yangi ko'rinsa, qayta muzlatish mumkin.",
+     "explanation": "Eritilgan xom ashyoni hech qachon qayta muzlatmang.",
+     "options": {
+      "A": "To'g'ri",
+      "B": "Noto'g'ri"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M06",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.105",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What best-by date is applied to frozen ingredients (e.g. burger buns, meat patties) once they are thawed?",
+     "explanation": "Frozen ingredients to be thawed before use: D+3.",
+     "options": {
+      "A": "D+1",
+      "B": "D+3",
+      "C": "D+7",
+      "D": "D+14"
+     }
+    },
+    "uz": {
+     "text": "Eritilgan muzlatilgan mahsulotlarga (burger noni, go'sht kotleti) qanday yaroqlilik muddati qo'yiladi?",
+     "explanation": "Eritib ishlatiladigan muzlatilgan mahsulotlar: D+3.",
+     "options": {
+      "A": "D+1",
+      "B": "D+3",
+      "C": "D+7",
+      "D": "D+14"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M07",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.106",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What is the dilution ratio for the vegetable disinfectant (40 L of water : 80 ml of concentrate)?",
+     "explanation": "40 L : 80 ml equals 500:1, prepared in cold water.",
+     "options": {
+      "A": "50:1",
+      "B": "100:1",
+      "C": "500:1",
+      "D": "1000:1"
+     }
+    },
+    "uz": {
+     "text": "Sabzavot dezinfeksiyasi eritmasining suyultirish nisbati qanday (40 L suv : 80 ml konsentrat)?",
+     "explanation": "40 L : 80 ml — bu 500:1, sovuq suvda tayyorlanadi.",
+     "options": {
+      "A": "50:1",
+      "B": "100:1",
+      "C": "500:1",
+      "D": "1000:1"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M08",
+   "area": "CLEANLINESS",
+   "type": "TRUE_FALSE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.95",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Disposable gloves may be reused if they are not visibly dirty.",
+     "explanation": "Do not reuse disposable gloves; discard them after a single use.",
+     "options": {
+      "A": "True",
+      "B": "False"
+     }
+    },
+    "uz": {
+     "text": "Bir martalik qo'lqoplar ko'zga ko'rinarli iflos bo'lmasa, qayta ishlatilishi mumkin.",
+     "explanation": "Bir martalik qo'lqoplarni qayta ishlatmang; bir marta ishlatgach tashlang.",
+     "options": {
+      "A": "To'g'ri",
+      "B": "Noto'g'ri"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M09",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.95",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What must be done BEFORE putting on sanitary gloves?",
+     "explanation": "Wash and sanitize hands properly before wearing gloves.",
+     "options": {
+      "A": "Wash and sanitize hands properly",
+      "B": "Rinse the gloves with water",
+      "C": "Touch your face to check for dirt",
+      "D": "Nothing, gloves protect the hands"
+     }
+    },
+    "uz": {
+     "text": "Sanitariya qo'lqoplarini kiyishdan OLDIN nima qilish kerak?",
+     "explanation": "Qo'lqop kiyishdan oldin qo'llarni yaxshilab yuving va dezinfeksiya qiling.",
+     "options": {
+      "A": "Qo'llarni yaxshilab yuvib, dezinfeksiya qilish",
+      "B": "Qo'lqopni suvda chayish",
+      "C": "Yuzni ushlab iflosligini tekshirish",
+      "D": "Hech narsa, qo'lqop qo'lni himoya qiladi"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M10",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.92",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Which type of soap is prohibited at handwashing stations?",
+     "explanation": "Use liquid or foam soap; solid soap is prohibited.",
+     "options": {
+      "A": "Liquid soap",
+      "B": "Foam soap",
+      "C": "Alcohol-based sanitizer",
+      "D": "Solid soap"
+     }
+    },
+    "uz": {
+     "text": "Qo'l yuvish joylarida qaysi turdagi sovun taqiqlanadi?",
+     "explanation": "Suyuq yoki ko'pikli sovun ishlating; qattiq sovun taqiqlanadi.",
+     "options": {
+      "A": "Suyuq sovun",
+      "B": "Ko'pikli sovun",
+      "C": "Spirtli dezinfeksiya vositasi",
+      "D": "Qattiq sovun"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M11",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.92",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "When must liquid soap and paper towels be restocked?",
+     "explanation": "Restock immediately when levels drop below one-third.",
+     "options": {
+      "A": "Only when completely empty",
+      "B": "When levels drop below one-third",
+      "C": "Once a week",
+      "D": "Once a month"
+     }
+    },
+    "uz": {
+     "text": "Suyuq sovun va qog'oz sochiqlar qachon to'ldirilishi kerak?",
+     "explanation": "Miqdori uchdan biridan kamaysa, darhol to'ldiring.",
+     "options": {
+      "A": "Faqat butunlay tugaganda",
+      "B": "Miqdori uchdan biridan kamayganda",
+      "C": "Haftada bir marta",
+      "D": "Oyda bir marta"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M12",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.91",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "How often must hands be washed when performing the same task continuously?",
+     "explanation": "Wash at least once every hour when doing the same task, and whenever hands become dirty.",
+     "options": {
+      "A": "Once per shift",
+      "B": "Every 4 hours",
+      "C": "At least once every hour",
+      "D": "Only when visibly dirty"
+     }
+    },
+    "uz": {
+     "text": "Bir xil ishni uzluksiz bajarganda qo'llar qanchalik tez-tez yuvilishi kerak?",
+     "explanation": "Bir xil ishda kamida soatiga bir marta, shuningdek qo'l iflos bo'lganda yuving.",
+     "options": {
+      "A": "Smenada bir marta",
+      "B": "Har 4 soatda",
+      "C": "Kamida har soatda bir marta",
+      "D": "Faqat ko'zga ko'rinarli iflos bo'lganda"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M13",
+   "area": "CLEANLINESS",
+   "type": "MULTI_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.91",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Select ALL situations in which hands must be washed.",
+     "explanation": "Hands are washed after the restroom, after trash, after touching hair/face; also before and after putting on gloves.",
+     "options": {
+      "A": "After using the restroom",
+      "B": "After handling trash or waste",
+      "C": "After touching your hair, face or clothing",
+      "D": "Never, if gloves are worn"
+     }
+    },
+    "uz": {
+     "text": "Qo'llar yuvilishi shart bo'lgan BARCHA holatlarni belgilang.",
+     "explanation": "Hojatxonadan, chiqindidan, soch/yuzga tekkandan keyin yuviladi; qo'lqopdan oldin va keyin ham.",
+     "options": {
+      "A": "Hojatxonadan keyin",
+      "B": "Chiqindi bilan ishlagandan keyin",
+      "C": "Soch, yuz yoki kiyimga tegilgandan keyin",
+      "D": "Hech qachon, agar qo'lqop kiyilgan bo'lsa"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M14",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.96",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Which towel is used for areas that do NOT come into contact with food (e.g. chairs, lighting fixtures)?",
+     "explanation": "Blue towels: non-food-contact areas. Pink towels: food-contact areas and ready-to-eat items.",
+     "options": {
+      "A": "Blue towel",
+      "B": "Pink towel",
+      "C": "Any colour",
+      "D": "Paper towel only"
+     }
+    },
+    "uz": {
+     "text": "Oziq-ovqat bilan tegmaydigan joylar (masalan, stullar, yoritgichlar) uchun qaysi sochiq ishlatiladi?",
+     "explanation": "Ko'k sochiq: oziq-ovqat bilan tegmaydigan joylar. Pushti sochiq: oziq-ovqat bilan tegadigan joylar.",
+     "options": {
+      "A": "Ko'k sochiq",
+      "B": "Pushti sochiq",
+      "C": "Istalgan rang",
+      "D": "Faqat qog'oz sochiq"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M15",
+   "area": "CLEANLINESS",
+   "type": "TRUE_FALSE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.98",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Wooden knives and cutting boards are allowed in the kitchen if they are cleaned daily.",
+     "explanation": "Do not use wooden knives or cutting boards: scratches let bacteria and mold grow.",
+     "options": {
+      "A": "True",
+      "B": "False"
+     }
+    },
+    "uz": {
+     "text": "Yog'och pichoq va kesish taxtalari har kuni tozalansa, oshxonada ruxsat etiladi.",
+     "explanation": "Yog'och pichoq va taxtalarni ishlatmang: chizilgan joylarda bakteriya va mog'or o'sadi.",
+     "options": {
+      "A": "To'g'ri",
+      "B": "Noto'g'ri"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M16",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.98",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": true
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "When you switch to a different raw ingredient, what must you do with the knife and cutting board?",
+     "explanation": "Always wash and disinfect when switching raw ingredients.",
+     "options": {
+      "A": "Wipe with a dry cloth",
+      "B": "Rinse with warm water only",
+      "C": "Wash and disinfect before use",
+      "D": "Nothing, if the ingredients are both vegetables"
+     }
+    },
+    "uz": {
+     "text": "Boshqa xom ashyoga o'tganda pichoq va kesish taxtasi bilan nima qilinadi?",
+     "explanation": "Xom ashyo almashganda doim yuving va dezinfeksiya qiling.",
+     "options": {
+      "A": "Quruq mato bilan artiladi",
+      "B": "Faqat iliq suvda chayiladi",
+      "C": "Ishlatishdan oldin yuvilib, dezinfeksiya qilinadi",
+      "D": "Hech narsa, agar ikkalasi ham sabzavot bo'lsa"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M17",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.91",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "A stored ingredient's best-by label is damaged and cannot be read. What should you do?",
+     "explanation": "If the label cannot be verified, discard immediately.",
+     "options": {
+      "A": "Estimate the date and keep using it",
+      "B": "Discard it immediately",
+      "C": "Use it first, today",
+      "D": "Write a new date by hand"
+     }
+    },
+    "uz": {
+     "text": "Saqlanayotgan mahsulotning yaroqlilik muddati yorlig'i shikastlangan va o'qib bo'lmaydi. Nima qilish kerak?",
+     "explanation": "Yorliqni tekshirib bo'lmasa, darhol tashlang.",
+     "options": {
+      "A": "Sanani taxmin qilib ishlatishda davom etish",
+      "B": "Darhol tashlab yuborish",
+      "C": "Bugun birinchi bo'lib ishlatish",
+      "D": "Sanani qo'lda yozib qo'yish"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M18",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.90",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": true
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What should be done at the end of the shift with ingredients whose expiration date is today?",
+     "explanation": "Discard ingredients that expire on the current day at the end of the shift.",
+     "options": {
+      "A": "Keep them for the next shift",
+      "B": "Move them to the freezer",
+      "C": "Give them to staff to take home",
+      "D": "Discard them"
+     }
+    },
+    "uz": {
+     "text": "Smena oxirida yaroqlilik muddati bugun tugaydigan mahsulotlar bilan nima qilinadi?",
+     "explanation": "Muddati bugun tugaydigan mahsulotlarni smena oxirida tashlang.",
+     "options": {
+      "A": "Keyingi smenaga qoldiriladi",
+      "B": "Muzlatkichga o'tkaziladi",
+      "C": "Xodimlarga uyga olib ketishga beriladi",
+      "D": "Tashlab yuboriladi"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M19",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.91",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": false
+    },
+    {
+     "key": "B",
+     "isCorrect": true
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Roughly what share of diseases is transmitted through the hands, according to the manual?",
+     "explanation": "About 70% of diseases are transmitted through the hands.",
+     "options": {
+      "A": "About 10%",
+      "B": "About 70%",
+      "C": "About 30%",
+      "D": "About 95%"
+     }
+    },
+    "uz": {
+     "text": "Qo'llanmaga ko'ra, kasalliklarning taxminan qancha qismi qo'llar orqali yuqadi?",
+     "explanation": "Kasalliklarning taxminan 70% qo'llar orqali yuqadi.",
+     "options": {
+      "A": "Taxminan 10%",
+      "B": "Taxminan 70%",
+      "C": "Taxminan 30%",
+      "D": "Taxminan 95%"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M20",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.98",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "What must the store keep on file for pest control?",
+     "explanation": "Regular pest control must be carried out and recorded; certificates are kept at the store.",
+     "options": {
+      "A": "Pest control certificates and records of control measures",
+      "B": "Only the invoice",
+      "C": "Nothing, the pest company keeps them",
+      "D": "Photos of pests"
+     }
+    },
+    "uz": {
+     "text": "Zararkunandalarga qarshi kurash bo'yicha restoranda nima saqlanishi kerak?",
+     "explanation": "Kurash muntazam o'tkazilib, yozib boriladi; sertifikatlar restoranda saqlanadi.",
+     "options": {
+      "A": "Zararkunandalarga qarshi kurash sertifikatlari va ishlar yozuvlari",
+      "B": "Faqat hisob-faktura",
+      "C": "Hech narsa, kompaniya o'zi saqlaydi",
+      "D": "Zararkunandalarning rasmlari"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M21",
+   "area": "CLEANLINESS",
+   "type": "SINGLE_CHOICE",
+   "difficulty": 1,
+   "sourceRef": "Store Operation Manual p.102",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    },
+    {
+     "key": "C",
+     "isCorrect": false
+    },
+    {
+     "key": "D",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Which ingredients are stored on the TOP shelf of the refrigerator?",
+     "explanation": "Top: prepped vegetables and sauces. Bottom: raw meat and thawed ingredients.",
+     "options": {
+      "A": "Prepped vegetables and sauces",
+      "B": "Raw patties",
+      "C": "Raw chicken",
+      "D": "Thawed ingredients"
+     }
+    },
+    "uz": {
+     "text": "Muzlatgichning YUQORI javonida qaysi mahsulotlar saqlanadi?",
+     "explanation": "Yuqorida: tayyor sabzavot va souslar. Pastda: xom go'sht va eritilgan mahsulotlar.",
+     "options": {
+      "A": "Tayyorlangan sabzavot va souslar",
+      "B": "Xom kotletlar",
+      "C": "Xom tovuq",
+      "D": "Eritilgan mahsulotlar"
+     }
+    }
+   }
+  },
+  {
+   "code": "Q-FS-M22",
+   "area": "CLEANLINESS",
+   "type": "TRUE_FALSE",
+   "difficulty": 2,
+   "sourceRef": "Store Operation Manual p.104",
+   "tags": [
+    "manual"
+   ],
+   "options": [
+    {
+     "key": "A",
+     "isCorrect": true
+    },
+    {
+     "key": "B",
+     "isCorrect": false
+    }
+   ],
+   "translations": {
+    "en": {
+     "text": "Frozen raw materials are best thawed only in the amount that is needed.",
+     "explanation": "Estimate the required amount accurately and thaw only what is needed.",
+     "options": {
+      "A": "True",
+      "B": "False"
+     }
+    },
+    "uz": {
+     "text": "Muzlatilgan xom ashyoni faqat kerakli miqdorda eritgan ma'qul.",
+     "explanation": "Kerakli miqdorni aniq baholang va faqat shuncha eriting.",
+     "options": {
+      "A": "To'g'ri",
+      "B": "Noto'g'ri"
+     }
+    }
+   }
+  }
+ ]
+}

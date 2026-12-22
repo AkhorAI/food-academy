@@ -1,0 +1,155 @@
+{
+  "source": "Mom's Touch Global Standardization Manual Vol.3 - Store Operation (261 pages)",
+  "courses": [
+    {
+      "slug": "brand-organization",
+      "area": "GENERAL",
+      "sourceRef": "Store Operation Manual, Ch.1 (p.4-14)",
+      "sortOrder": 1,
+      "title": {
+        "en": "Brand Vision & Store Organization (R&R)",
+        "uz": "Brend viziyasi va do'kon tashkiloti (R&R)",
+        "ru": "Видение бренда и организация ресторана (R&R)",
+        "ko": "브랜드 비전 및 매장 조직 (R&R)",
+        "tr": "Marka Vizyonu ve Restoran Organizasyonu (R&R)",
+        "kk": "Бренд пайымы және мейрамхана ұйымы (R&R)",
+        "ar": "رؤية العلامة التجارية وهيكل المطعم (المهام والمسؤوليات)"
+      }
+    },
+    {
+      "slug": "store-operation-standards",
+      "area": "GENERAL",
+      "sourceRef": "Store Operation Manual, Ch.1 (p.15-31)",
+      "sortOrder": 2,
+      "title": {
+        "en": "Store Operation Standards: Opening, Closing, Crisis Response",
+        "uz": "Do'kon operatsiya standartlari: ochish, yopish, inqirozga javob",
+        "ru": "Стандарты работы ресторана: открытие, закрытие, действия в кризисе",
+        "ko": "매장 운영 표준: 오픈, 마감, 위기 대응",
+        "tr": "Restoran Operasyon Standartları: Açılış, Kapanış, Kriz Yönetimi",
+        "kk": "Мейрамхана жұмыс стандарттары: ашу, жабу, дағдарыста әрекет ету",
+        "ar": "معايير تشغيل المطعم: الافتتاح والإغلاق والاستجابة للأزمات"
+      }
+    },
+    {
+      "slug": "quality",
+      "area": "QUALITY",
+      "sourceRef": "Store Operation Manual, Ch.2 Quality (p.32-57)",
+      "sortOrder": 3,
+      "title": {
+        "en": "Quality: Product Management & Recipes",
+        "uz": "Sifat: mahsulot boshqaruvi va retseptlar",
+        "ru": "Качество: управление продуктом и рецептуры",
+        "ko": "품질: 제품 관리 및 레시피",
+        "tr": "Kalite: Ürün Yönetimi ve Tarifler",
+        "kk": "Сапа: өнімді басқару және рецептер",
+        "ar": "الجودة: إدارة المنتج والوصفات"
+      }
+    },
+    {
+      "slug": "service",
+      "area": "SERVICE",
+      "sourceRef": "Store Operation Manual, Ch.2 Service (p.58-85)",
+      "sortOrder": 4,
+      "title": {
+        "en": "Service: Customer Experience & Complaint Handling",
+        "uz": "Xizmat: mijoz tajribasi va e'tirozlarni hal qilish",
+        "ru": "Сервис: клиентский опыт и работа с жалобами",
+        "ko": "서비스: 고객 경험 및 불만 처리",
+        "tr": "Hizmet: Müşteri Deneyimi ve Şikayet Yönetimi",
+        "kk": "Қызмет көрсету: клиент тәжірибесі және шағымдармен жұмыс",
+        "ar": "الخدمة: تجربة العملاء ومعالجة الشكاوى"
+      }
+    },
+    {
+      "slug": "cleanliness",
+      "area": "CLEANLINESS",
+      "sourceRef": "Store Operation Manual, Ch.2 Cleanliness (p.86-150)",
+      "sortOrder": 5,
+      "title": {
+        "en": "Cleanliness: Hygiene & Food Safety",
+        "uz": "Tozalik: gigiyena va oziq-ovqat xavfsizligi",
+        "ru": "Чистота: гигиена и безопасность пищевых продуктов",
+        "ko": "청결: 위생 및 식품 안전",
+        "tr": "Temizlik: Hijyen ve Gıda Güvenliği",
+        "kk": "Тазалық: гигиена және тағам қауіпсіздігі",
+        "ar": "النظافة: الصحة العامة وسلامة الأغذية"
+      }
+    },
+    {
+      "slug": "profit",
+      "area": "PROFIT",
+      "sourceRef": "Store Operation Manual, Ch.3 Profit (p.151-164)",
+      "sortOrder": 6,
+      "title": {
+        "en": "Profit: P&L, Break-even & Cost Control",
+        "uz": "Foyda: foyda-zarar, zararsizlik nuqtasi, xarajatlar nazorati",
+        "ru": "Прибыль: P&L, точка безубыточности и контроль затрат",
+        "ko": "수익: 손익, 손익분기점 및 원가 관리",
+        "tr": "Kâr: Kâr-Zarar, Başabaş Noktası ve Maliyet Kontrolü",
+        "kk": "Пайда: P&L, залалсыздық нүктесі және шығынды бақылау",
+        "ar": "الربح: الأرباح والخسائر ونقطة التعادل وضبط التكاليف"
+      }
+    },
+    {
+      "slug": "people",
+      "area": "PEOPLE",
+      "sourceRef": "Store Operation Manual, Ch.3 People (p.165-178)",
+      "sortOrder": 7,
+      "title": {
+        "en": "People: Staffing & Scheduling",
+        "uz": "Xodimlar: kadrlarni boshqarish va jadval tuzish",
+        "ru": "Персонал: управление кадрами и составление графиков",
+        "ko": "인력: 인사 관리 및 스케줄링",
+        "tr": "İnsan: Personel Yönetimi ve Vardiya Planlama",
+        "kk": "Қызметкерлер: кадрларды басқару және кесте құру",
+        "ar": "الأفراد: إدارة الموظفين وجدولة الورديات"
+      }
+    },
+    {
+      "slug": "promotion",
+      "area": "PROMOTION",
+      "sourceRef": "Store Operation Manual, Ch.3 Promotion (p.179-195)",
+      "sortOrder": 8,
+      "title": {
+        "en": "Promotion: Marketing & Local Store Marketing (LSM)",
+        "uz": "Reklama: marketing va mahalliy do'kon marketingi (LSM)",
+        "ru": "Продвижение: маркетинг и локальный маркетинг ресторана (LSM)",
+        "ko": "판촉: 마케팅 및 지역 매장 마케팅(LSM)",
+        "tr": "Tanıtım: Pazarlama ve Yerel Mağaza Pazarlaması (LSM)",
+        "kk": "Жарнама: маркетинг және жергілікті мейрамхана маркетингі (LSM)",
+        "ar": "الترويج: التسويق والتسويق المحلي للمطعم (LSM)"
+      }
+    },
+    {
+      "slug": "nso-training",
+      "area": "GENERAL",
+      "sourceRef": "NSO Manual (p.201-243)",
+      "sortOrder": 9,
+      "title": {
+        "en": "NSO: New Store Opening Training Program",
+        "uz": "NSO: yangi do'kon ochilishi bo'yicha o'qitish dasturi",
+        "ru": "NSO: программа обучения при открытии нового ресторана",
+        "ko": "NSO: 신규 매장 오픈 교육 프로그램",
+        "tr": "NSO: Yeni Restoran Açılışı Eğitim Programı",
+        "kk": "NSO: жаңа мейрамхана ашу бойынша оқыту бағдарламасы",
+        "ar": "NSO: برنامج التدريب على افتتاح مطعم جديد"
+      }
+    },
+    {
+      "slug": "ac-manual",
+      "area": "GENERAL",
+      "sourceRef": "AC Manual (p.244-261)",
+      "sortOrder": 10,
+      "title": {
+        "en": "AC: Area Coach Process, QSC Audit & Close Monitoring",
+        "uz": "AC: hudud murabbiyi tartibi, QSC tekshiruvi va yaqin monitoring",
+        "ru": "AC: процесс районного коуча, QSC-аудит и усиленный мониторинг",
+        "ko": "AC: 에리어 코치 프로세스, QSC 점검 및 집중 모니터링",
+        "tr": "AC: Bölge Koçu Süreci, QSC Denetimi ve Yakın İzleme",
+        "kk": "AC: аумақтық коуч процесі, QSC тексеруі және жақын мониторинг",
+        "ar": "مدرب المنطقة (AC): العملية وتدقيق QSC والمراقبة الدقيقة"
+      }
+    }
+  ]
+}
