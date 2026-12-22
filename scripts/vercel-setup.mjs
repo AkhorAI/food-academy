@@ -65,10 +65,15 @@ const q = (x) => x.replace(/"/g, '""');
 writeFileSync(roleSql, [
   "DO $$ BEGIN",
   "  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'academy_app') THEN",
-  "    CREATE ROLE academy_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;",
+  "    CREATE ROLE academy_app LOGIN;",
   "  END IF;",
   "END $$;",
-  "ALTER ROLE academy_app WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '" + appPw + "';",
+  "ALTER ROLE academy_app WITH LOGIN PASSWORD '" + appPw + "';",
+  "DO $$ BEGIN",
+  "  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'academy_app' AND (rolsuper OR rolbypassrls)) THEN",
+  "    RAISE EXCEPTION 'academy_app must not be superuser or bypass row level security';",
+  "  END IF;",
+  "END $$;",
   "CREATE EXTENSION IF NOT EXISTS pgcrypto;",
   'GRANT CONNECT ON DATABASE "' + q(dbName) + '" TO academy_app;',
   ""
