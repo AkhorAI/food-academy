@@ -5,7 +5,7 @@ import { api, ErrorBox, Field, inputCls, btnCls, btn2Cls, useSubmit } from "./ui
 import { LANGS } from "../lib/i18n/config.ts";
 
 type L = Record<string, string>;
-const ERR: L = { country_exists: "Country already exists", email_taken: "E-mail already in use", country_has_active_restaurants: "Country still has active restaurants", forbidden: "Not allowed", validation_error: "Check the fields", bad_csrf: "Session expired — reload the page", already_archived: "Already archived" };
+const ERR: L = { country_exists: "Country already exists", username_taken: "Login already in use", country_has_active_restaurants: "Country still has active restaurants", forbidden: "Not allowed", validation_error: "Check the fields", bad_csrf: "Session expired — reload the page", already_archived: "Already archived" };
 
 export interface CountryRow { id: string; code: string; name: string; defaultLang: string; archivedAt: string | null; frozenAt: string | null; regions: number; restaurants: number }
 
@@ -27,7 +27,7 @@ export function CountryCreate({ l, csrf }: { l: L; csrf: string }) {
 export function CountryRowActions({ c, l, csrf }: { c: CountryRow; l: L; csrf: string }) {
   const r = useRouter(); const s = useSubmit(ERR, l.error);
   const [mode, setMode] = useState<null | "archive" | "invite">(null);
-  const [reason, setReason] = useState(""); const [inv, setInv] = useState({ email: "", fullName: "" }); const [link, setLink] = useState<string | null>(null);
+  const [reason, setReason] = useState(""); const [inv, setInv] = useState({ username: "", fullName: "" }); const [link, setLink] = useState<string | null>(null);
   if (c.archivedAt) return <span className="text-xs text-[var(--muted)]">{l.archived}</span>;
   return (
     <div className="space-y-2">
@@ -40,7 +40,7 @@ export function CountryRowActions({ c, l, csrf }: { c: CountryRow; l: L; csrf: s
       )}
       {mode === "invite" && !link && (
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); s.run(async () => { const res = await api<{ inviteToken: string }>(`/api/owner/countries/${c.id}/ceo`, "POST", inv, csrf); setLink(`${location.origin}/accept-invite?token=${res.inviteToken}`); }); }}>
-          <input className={inputCls} type="email" placeholder={l.email} required value={inv.email} onChange={(e) => setInv({ ...inv, email: e.target.value })} />
+          <input className={inputCls} type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder={l.username} required value={inv.username} onChange={(e) => setInv({ ...inv, username: e.target.value })} />
           <input className={inputCls} placeholder={l.fullname} required minLength={2} value={inv.fullName} onChange={(e) => setInv({ ...inv, fullName: e.target.value })} />
           <button className={btnCls} disabled={s.busy}>{l.invite}</button>
         </form>

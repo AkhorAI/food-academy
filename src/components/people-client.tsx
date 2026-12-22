@@ -50,14 +50,14 @@ export function AddPerson({ l, csrf, restaurants, managerTargets, positions, lan
   const [kind, setKind] = useState<"EMPLOYEE" | "MANAGER">(restaurants.length ? "EMPLOYEE" : "MANAGER");
   const [link, setLink] = useState<string | null>(null);
   const today = new Date().toISOString().slice(0, 10);
-  const [f, setF] = useState({ email: "", fullName: "", phone: "", preferredLang: "en", restaurantId: restaurants[0]?.id ?? "", positionId: positions[0]?.id ?? "", role: restaurants[0]?.roles[0]?.id ?? "", hiredAt: today, targetKey: managerTargets[0]?.key ?? "", mRole: managerTargets[0]?.roles[0]?.id ?? "" });
+  const [f, setF] = useState({ username: "", fullName: "", phone: "", preferredLang: "en", restaurantId: restaurants[0]?.id ?? "", positionId: positions[0]?.id ?? "", role: restaurants[0]?.roles[0]?.id ?? "", hiredAt: today, targetKey: managerTargets[0]?.key ?? "", mRole: managerTargets[0]?.roles[0]?.id ?? "" });
   const rest = restaurants.find((x) => x.id === f.restaurantId); const tgt = managerTargets.find((x) => x.key === f.targetKey);
   if (!restaurants.length && !managerTargets.length) return null;
   const submit = () => s.run(async () => {
-    const base = { email: f.email, fullName: f.fullName, phone: f.phone, preferredLang: f.preferredLang };
+    const base = { username: f.username, fullName: f.fullName, phone: f.phone, preferredLang: f.preferredLang };
     const body = kind === "EMPLOYEE" ? { kind, ...base, restaurantId: f.restaurantId, positionId: f.positionId, role: f.role, hiredAt: f.hiredAt } : { kind, ...base, role: f.mRole, countryId: tgt!.countryId, ...(tgt!.regionId ? { regionId: tgt!.regionId } : {}) };
     const res = await api<{ inviteToken: string }>("/api/people", "POST", body, csrf);
-    setLink(linkOf(res.inviteToken)); setF({ ...f, email: "", fullName: "", phone: "" }); router.refresh();
+    setLink(linkOf(res.inviteToken)); setF({ ...f, username: "", fullName: "", phone: "" }); router.refresh();
   });
   return (
     <form className="space-y-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4" onSubmit={(e) => { e.preventDefault(); submit(); }}>
@@ -67,7 +67,7 @@ export function AddPerson({ l, csrf, restaurants, managerTargets, positions, lan
       )}
       <div className="grid gap-3 sm:grid-cols-3">
         <Field label={l.fullname}><input className={inputCls} required minLength={2} value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} /></Field>
-        <Field label={l.email}><input className={inputCls} type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
+        <Field label={l.username}><input className={inputCls} type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></Field>
         <Field label={l.phone}><input className={inputCls} type="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
         {kind === "EMPLOYEE" ? (<>
           <Field label={l.restaurant}><select className={inputCls} value={f.restaurantId} onChange={(e) => { const x = restaurants.find((y) => y.id === e.target.value)!; setF({ ...f, restaurantId: x.id, role: x.roles[0]?.id ?? "" }); }}>{restaurants.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></Field>

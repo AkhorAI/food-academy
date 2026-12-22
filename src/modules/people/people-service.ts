@@ -10,10 +10,10 @@ import { newToken, sha256Hex } from "../../lib/security/tokens.ts";
 import { loadGrants, revokeAllSessions, type AuthContext, type ClientMeta } from "../../lib/security/session.ts";
 import { assertNotFrozen } from "../platform/freeze.ts";
 import { LANGS } from "../../lib/i18n/config.ts";
-import { isValidName, isValidPhone, normalizeEmail, normalizeName, validHireDate } from "../org/validators.ts";
+import { USERNAME_RE, isValidName, isValidPhone, normalizeUsername, normalizeName, validHireDate } from "../org/validators.ts";
 
 // ───────────── validation ─────────────
-const email = z.string().transform(normalizeEmail).pipe(z.string().email().max(200));
+const username = z.string().transform(normalizeUsername).pipe(z.string().regex(USERNAME_RE).max(40));
 const fullName = z.string().transform(normalizeName).refine(isValidName, "invalid_name");
 const phone = z.string().trim().refine((v) => v === "" || isValidPhone(v), "invalid_phone").transform((v) => v || undefined).optional();
 const date = z.string().refine((s) => !Number.isNaN(Date.parse(s)), "invalid_date").transform((s) => new Date(s)).refine((d) => validHireDate(d), "invalid_date");
@@ -21,8 +21,8 @@ const reason = z.string().trim().min(10).max(500);
 const id = z.string().min(8).max(64);
 
 export const inviteSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("EMPLOYEE"), email, fullName, phone, preferredLang: z.enum(LANGS).default("en"), restaurantId: id, positionId: id, role: z.enum(["RESTAURANT_DIRECTOR", "SHIFT_MANAGER", "STAFF"]), hiredAt: date }),
-  z.object({ kind: z.literal("MANAGER"), email, fullName, phone, preferredLang: z.enum(LANGS).default("en"), role: z.enum(["REGIONAL_DIRECTOR", "CONTENT_AUTHOR", "CONTENT_REVIEWER", "TRAINING_MANAGER", "QUALITY_MANAGER", "AUDITOR"]), countryId: id, regionId: id.optional() }),
+  z.object({ kind: z.literal("EMPLOYEE"), username, fullName, phone, preferredLang: z.enum(LANGS).default("en"), restaurantId: id, positionId: id, role: z.enum(["RESTAURANT_DIRECTOR", "SHIFT_MANAGER", "STAFF"]), hiredAt: date }),
+  z.object({ kind: z.literal("MANAGER"), username, fullName, phone, preferredLang: z.enum(LANGS).default("en"), role: z.enum(["REGIONAL_DIRECTOR", "CONTENT_AUTHOR", "CONTENT_REVIEWER", "TRAINING_MANAGER", "QUALITY_MANAGER", "AUDITOR"]), countryId: id, regionId: id.optional() }),
 ]);
 const transferSchema = z.object({ toRestaurantId: id, positionId: id.optional(), effectiveDate: date.optional(), reason });
 const positionSchema = z.object({ positionId: id, effectiveDate: date.optional() });
@@ -140,9 +140,9 @@ export async function inviteUser(ctx: AuthContext, raw: unknown, meta: ClientMet
     }
     if (!canGrantRole(ctx.grants, input.role, target)) throw new AppError("hierarchy_violation", 403);
     await assertNotFrozen(ctx, countryId);
-    if (await tx.user.findUnique({ where: { email: input.email }, select: { id: true } })) throw new AppError("email_taken", 409);
+    if (await tx.user.findUnique({ where: { username: input.username }, select: { id: true } })) throw new AppError("username_taken", 409);
 
-    const user = await tx.user.create({ data: { email: input.email, fullName: input.fullName, phone: input.phone ?? null, preferredLang: input.preferredLang, passwordHash: await hashPassword(newToken(48)), mustChangePassword: true } });
+    const user = await tx.user.create({ data: { username: input.username, fullName: input.fullName, phone: input.phone ?? null, preferredLang: input.preferredLang, passwordHash: await hashPassword(newToken(48)), mustChangePassword: true } });
     await grantRole(tx, user.id, input.role, target, ctx.user.id);
     let assigned = 0;
     if (input.kind === "EMPLOYEE") {
@@ -150,9 +150,9 @@ export async function inviteUser(ctx: AuthContext, raw: unknown, meta: ClientMet
       assigned = await autoAssignPrograms(tx, user.id, input.positionId, countryId);
     }
     const token = await newInvite(tx, user.id, ctx.user.id);
-    await audit(tx, { ...baseAudit(ctx, meta), action: "user.invite", entityType: "User", entityId: user.id, countryId, restaurantId, after: { email: input.email, role: input.role, kind: input.kind, programsAssigned: assigned } });
+    await audit(tx, { ...baseAudit(ctx, meta), action: "user.invite", entityType: "User", entityId: user.id, countryId, restaurantId, after: { username: input.username, role: input.role, kind: input.kind, programsAssigned: assigned } });
     return { userId: user.id, inviteToken: token, expiresInHours: 72, programsAssigned: assigned };
-  }), "email_taken");
+  }), "username_taken");
 }
 
 // ───────────── employment changes ─────────────
@@ -333,7 +333,7 @@ export async function changeRole(ctx: AuthContext, userId: string, raw: unknown,
 }
 
 // ───────────── reads ─────────────
-const USER_PUBLIC = { id: true, email: true, fullName: true, phone: true, preferredLang: true, status: true, twoFactorEnabled: true, mustChangePassword: true, lockedUntil: true, createdAt: true } as const; // never passwordHash
+const USER_PUBLIC = { id: true, username: true, fullName: true, phone: true, preferredLang: true, status: true, twoFactorEnabled: true, mustChangePassword: true, lockedUntil: true, createdAt: true } as const; // never passwordHash
 
 export async function listPeople(ctx: AuthContext, rawQuery: unknown) {
   gate(ctx);
@@ -351,7 +351,7 @@ export async function listPeople(ctx: AuthContext, rawQuery: unknown) {
       ]);
       ids = [...new Set([...emp, ...ra].map((r) => r.userId))];
     }
-    const where = { id: { in: ids }, status: q.status, ...(q.q ? { OR: [{ fullName: { contains: q.q, mode: "insensitive" as const } }, { email: { contains: q.q, mode: "insensitive" as const } }] } : {}) };
+    const where = { id: { in: ids }, status: q.status, ...(q.q ? { OR: [{ fullName: { contains: q.q, mode: "insensitive" as const } }, { username: { contains: q.q, mode: "insensitive" as const } }] } : {}) };
     const [total, users] = await Promise.all([
       tx.user.count({ where }),
       tx.user.findMany({ where, select: USER_PUBLIC, orderBy: [{ fullName: "asc" }, { id: "asc" }], skip: (q.page - 1) * q.pageSize, take: q.pageSize }),
@@ -376,7 +376,7 @@ export async function getPerson(ctx: AuthContext, userId: string) {
       tx.user.findUnique({ where: { id: userId }, select: USER_PUBLIC }),
       tx.employment.findMany({ where: { userId, restaurant: restaurantWhere(ctx.grants) }, orderBy: { hiredAt: "desc" }, include: { restaurant: { select: { id: true, code: true, name: true } }, position: { select: { id: true, code: true, nameEn: true } } } }),
       tx.roleAssignment.findMany({ where: { userId, revokedAt: null, ...roleAssignmentWhere(ctx.grants) }, select: { role: true, scopeType: true, countryId: true, regionId: true, restaurantId: true } }),
-      tx.auditLog.findMany({ where: { entityType: "User", entityId: userId }, orderBy: { id: "desc" }, take: 25, include: { actor: { select: { email: true } } } }),
+      tx.auditLog.findMany({ where: { entityType: "User", entityId: userId }, orderBy: { id: "desc" }, take: 25, include: { actor: { select: { username: true } } } }),
     ]);
     if (!user) throw notFound();
     return { user, employments, roles, history };
@@ -388,7 +388,7 @@ export async function getPerson(ctx: AuthContext, userId: string) {
     user: { ...detail.user, lockedUntil: detail.user.lockedUntil?.toISOString() ?? null, createdAt: detail.user.createdAt.toISOString() },
     employments: detail.employments.map((e) => ({ id: e.id, restaurant: e.restaurant, position: e.position, hiredAt: e.hiredAt.toISOString(), endedAt: e.endedAt?.toISOString() ?? null, endReason: e.endReason })),
     roles: detail.roles,
-    history: detail.history.map((h) => ({ id: h.id.toString(), action: h.action, actor: h.actor?.email ?? null, createdAt: h.createdAt.toISOString() })),
+    history: detail.history.map((h) => ({ id: h.id.toString(), action: h.action, actor: h.actor?.username ?? null, createdAt: h.createdAt.toISOString() })),
     manageable, self,
   };
 }

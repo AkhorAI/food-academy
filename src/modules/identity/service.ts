@@ -27,20 +27,20 @@ async function limit(key: string, max: number, windowSec: number) {
 
 export type NextStep = "ok" | "mfa_verify" | "mfa_enroll" | "password_change";
 
-export async function login(input: { email: string; password: string }, meta: ClientMeta): Promise<{ token: string; next: NextStep }> {
-  const email = input.email.trim().toLowerCase();
+export async function login(input: { username: string; password: string }, meta: ClientMeta): Promise<{ token: string; next: NextStep }> {
+  const username = input.username.trim().toLowerCase();
   const ip = meta.ip ?? "unknown";
   await limit(`login:ip:${ip}`, 30, 600);
-  await limit(`login:email:${email}`, 10, 900);
+  await limit(`login:username:${username}`, 10, 900);
 
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({ where: { username } });
   const now = new Date();
   const locked = !!user?.lockedUntil && user.lockedUntil > now;
   let ok = false;
   if (user && user.status === "ACTIVE" && !user.archivedAt && !locked) ok = await verifyPassword(user.passwordHash, input.password);
   else await dummyVerify(input.password);
 
-  await prisma.loginAttempt.create({ data: { email, ip, success: ok } });
+  await prisma.loginAttempt.create({ data: { username, ip, success: ok } });
   if (!ok) {
     if (user && !locked) {
       const fails = user.failedLogins + 1;
@@ -112,7 +112,7 @@ export async function beginEnrollment(ctx: AuthContext): Promise<{ secret: strin
     update: { secretCipher: encrypt(secret, key()), confirmedAt: null, lastStep: null },
     create: { userId: ctx.user.id, secretCipher: encrypt(secret, key()) },
   });
-  return { secret, uri: otpauthUri(secret, ctx.user.email) };
+  return { secret, uri: otpauthUri(secret, ctx.user.username) };
 }
 
 export async function confirmEnrollment(ctx: AuthContext, code: string, meta: ClientMeta): Promise<{ token: string; recoveryCodes: string[] }> {
@@ -138,7 +138,7 @@ export async function confirmEnrollment(ctx: AuthContext, code: string, meta: Cl
 export async function changePassword(ctx: AuthContext, input: { current: string; next: string }, meta: ClientMeta): Promise<{ token: string }> {
   await limit(`pwchange:user:${ctx.user.id}`, 5, 600);
   if (!(await verifyPassword(ctx.user.passwordHash, input.current))) throw new AppError("invalid_credentials", 401);
-  const policy = validatePassword(input.next, { email: ctx.user.email, fullName: ctx.user.fullName });
+  const policy = validatePassword(input.next, { username: ctx.user.username, fullName: ctx.user.fullName });
   if (!policy.ok) throw new AppError("weak_password", 422, policy.errors);
   if (await verifyPassword(ctx.user.passwordHash, input.next)) throw new AppError("password_reused", 422);
   await prisma.user.update({ where: { id: ctx.user.id }, data: { passwordHash: await hashPassword(input.next), mustChangePassword: false, passwordChangedAt: new Date() } });
@@ -152,7 +152,7 @@ export async function acceptInvite(input: { token: string; password: string }, m
   await limit(`invite:ip:${meta.ip ?? "unknown"}`, 10, 900);
   const invite = await prisma.userInvite.findUnique({ where: { tokenHash: sha256Hex(input.token) }, include: { user: true } });
   if (!invite || invite.usedAt || invite.expiresAt < new Date()) throw new AppError("invalid_invite", 400);
-  const policy = validatePassword(input.password, { email: invite.user.email, fullName: invite.user.fullName });
+  const policy = validatePassword(input.password, { username: invite.user.username, fullName: invite.user.fullName });
   if (!policy.ok) throw new AppError("weak_password", 422, policy.errors);
   const claimed = await prisma.userInvite.updateMany({ where: { id: invite.id, usedAt: null }, data: { usedAt: new Date() } });
   if (claimed.count !== 1) throw new AppError("invalid_invite", 400);

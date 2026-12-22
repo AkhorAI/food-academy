@@ -16,7 +16,7 @@ test("Academy: workflow, four-eyes, locking, time gate, country isolation", opts
   const meta = { ip: "127.0.0.1", userAgent: "test" };
   const rej = (p: Promise<unknown>, code: string) => assert.rejects(p, (e: any) => e?.code === code, `expected ${code}`);
   const mk = async (name: string, role: any, scopeType: any, ids: Record<string, string | null>) => {
-    const u = await owner.user.create({ data: { email: `${name}-${tag}@test.local`.toLowerCase(), fullName: name, passwordHash: "x", preferredLang: "en" } });
+    const u = await owner.user.create({ data: { username: `${name}-${tag}`.toLowerCase(), fullName: name, passwordHash: "x", preferredLang: "en" } });
     await owner.roleAssignment.create({ data: { userId: u.id, role, scopeType, countryId: ids.countryId, regionId: ids.regionId, restaurantId: ids.restaurantId, scopeKey: `${role}|${scopeType}|${ids.restaurantId ?? ids.countryId ?? "g"}` } });
     const grant = { role, scopeType, ...ids };
     return { u, ctx: { user: { id: u.id, preferredLang: "en" }, session: {}, grants: [grant], scope: scopeFromGrants([grant] as any), gate: "ok", csrf: "" } as any };

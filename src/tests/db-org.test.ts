@@ -19,7 +19,7 @@ test("Org management: permissions, isolation, invariants, audit", opts, async ()
   try {
     const A = await owner.country.create({ data: { code: codeA, name: `A${tag}`, enabledLangs: ["en"] } });
     const B = await owner.country.create({ data: { code: codeB, name: `B${tag}`, enabledLangs: ["en"] } });
-    const u = await owner.user.create({ data: { email: `ceo-${tag}@test.local`, fullName: "Test CEO", passwordHash: "x" } });
+    const u = await owner.user.create({ data: { username: `ceo-${tag}`, fullName: "Test CEO", passwordHash: "x" } });
     const mk = (grants: any[]) => ({ user: { id: u.id }, session: {}, grants, scope: scopeFromGrants(grants), gate: "ok", csrf: "" }) as any;
     const ceoA = mk([{ role: "COUNTRY_CEO", scopeType: "COUNTRY", countryId: A.id }]);
 

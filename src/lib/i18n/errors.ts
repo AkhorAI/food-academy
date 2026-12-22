@@ -3,7 +3,7 @@ import { t, type MsgKey } from "./messages.ts";
 
 /** API error code -> translated message key. A unit test makes sure every AppError code in the source is listed here. */
 export const ERROR_KEYS: Record<string, MsgKey> = {
-  country_exists: "err.exists", region_exists: "err.exists", restaurant_code_exists: "err.exists", email_taken: "err.exists",
+  country_exists: "err.exists", region_exists: "err.exists", restaurant_code_exists: "err.exists", username_taken: "err.exists",
   country_has_active_restaurants: "err.has_active", region_has_active_restaurants: "err.has_active", restaurant_has_active_staff: "err.has_active",
   validation_error: "err.invalid", invalid_restaurant_code: "err.invalid", invalid_invite: "err.invalid", reason_required: "err.invalid", country_required: "err.invalid",
   weak_password: "err.weak", password_reused: "err.weak",

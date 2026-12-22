@@ -1,9 +1,17 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import type { ScopeCtx } from "./rbac/scope.ts";
+import { runtimeDbUrl } from "./db-url.ts";
+
+const building = process.env.NEXT_PHASE === "phase-production-build";
+function urlOrBuildPlaceholder(): string | undefined {
+  try { return runtimeDbUrl(); } catch (e) { if (building) return undefined; throw e; } // a missing URL must not break "next build"
+}
 
 const g = globalThis as unknown as { __prisma?: PrismaClient };
-export const prisma: PrismaClient = g.__prisma ?? new PrismaClient();
+export const prisma: PrismaClient = g.__prisma ?? new PrismaClient({ datasourceUrl: urlOrBuildPlaceholder() });
 if (process.env.NODE_ENV !== "production") g.__prisma = prisma;
+if (process.env.NODE_ENV === "production" && !building && !process.env.APP_DATABASE_URL?.trim())
+  console.error("[security] APP_DATABASE_URL is not set: the app is using DATABASE_URL, which may bypass Row-Level Security. Set APP_DATABASE_URL to the restricted academy_app role.");
 
 export type Tx = Prisma.TransactionClient;
 

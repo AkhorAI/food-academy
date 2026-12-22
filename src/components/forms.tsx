@@ -5,14 +5,14 @@ import { api, ErrorBox, Field, inputCls, btnCls, btn2Cls, useSubmit } from "./ui
 
 type L = Record<string, string>; // translated labels passed from the server page
 
-const ERR: L = { invalid_credentials: "E-mail / password", rate_limited: "Too many attempts. Try later.", service_frozen: "Service is temporarily unavailable.", invalid_code: "Invalid code", weak_password: "Password does not meet the rules", password_reused: "Choose a different password", invalid_invite: "Invitation is invalid or expired", country_exists: "Country already exists", email_taken: "E-mail already in use", country_has_active_restaurants: "Country still has active restaurants", forbidden: "Not allowed", validation_error: "Check the fields", bad_csrf: "Session expired — reload the page" };
+const ERR: L = { invalid_credentials: "Login / password", rate_limited: "Too many attempts. Try later.", service_frozen: "Service is temporarily unavailable.", invalid_code: "Invalid code", weak_password: "Password does not meet the rules", password_reused: "Choose a different password", invalid_invite: "Invitation is invalid or expired", country_exists: "Country already exists", username_taken: "Login already in use", country_has_active_restaurants: "Country still has active restaurants", forbidden: "Not allowed", validation_error: "Check the fields", bad_csrf: "Session expired — reload the page" };
 
 export function LoginForm({ l }: { l: L }) {
   const r = useRouter(); const s = useSubmit(ERR, l.error);
-  const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
+  const [username, setUsername] = useState(""); const [password, setPassword] = useState("");
   return (
-    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); s.run(async () => { const { next } = await api<{ next: string }>("/api/auth/login", "POST", { email, password }); r.push({ ok: "/", mfa_verify: "/mfa", mfa_enroll: "/security/enroll", password_change: "/security/password" }[next] ?? "/"); r.refresh(); }); }}>
-      <Field label={l.email}><input className={inputCls} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); s.run(async () => { const { next } = await api<{ next: string }>("/api/auth/login", "POST", { username, password }); r.push({ ok: "/", mfa_verify: "/mfa", mfa_enroll: "/security/enroll", password_change: "/security/password" }[next] ?? "/"); r.refresh(); }); }}>
+      <Field label={l.username}><input className={inputCls} type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} /></Field>
       <Field label={l.password}><input className={inputCls} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
       <ErrorBox msg={s.error} />
       <button className={btnCls} disabled={s.busy}>{s.busy ? l.loading : l.submit}</button>

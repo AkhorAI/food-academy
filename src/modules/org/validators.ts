@@ -26,5 +26,7 @@ export function validOpenDate(d: Date, now = new Date()): boolean {
 export function validHireDate(d: Date, now = new Date()): boolean {
   return !Number.isNaN(d.getTime()) && d.getUTCFullYear() >= 2015 && d.getTime() <= now.getTime() + 30 * 24 * 3600_000;
 }
-export const normalizeEmail = (e: string): string => e.trim().toLowerCase();
+export const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,39}$/;
+export const normalizeUsername = (e: string): string => e.trim().toLowerCase();
+export const isValidUsername = (e: string): boolean => USERNAME_RE.test(e);
 export const isValidPhone = (p: string): boolean => /^\+?[0-9 ()-]{6,20}$/.test(p.trim());

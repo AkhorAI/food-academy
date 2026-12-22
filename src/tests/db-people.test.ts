@@ -26,7 +26,7 @@ test("People: hierarchy, lifecycle, visibility, DB invariants", opts, async () =
     const fryer = await owner.position.upsert({ where: { code: "FRYER" }, update: {}, create: { code: "FRYER", nameEn: "Fryer", isKitchen: true } });
 
     const mkActor = async (name: string, role: any, scopeType: any, ids: Record<string, string | null>) => {
-      const u = await owner.user.create({ data: { email: `${name}-${tag}@test.local`.toLowerCase(), fullName: name, passwordHash: "x" } });
+      const u = await owner.user.create({ data: { username: `${name}-${tag}`.toLowerCase(), fullName: name, passwordHash: "x" } });
       const key = `${role}|${scopeType}|${ids.restaurantId ?? ids.regionId ?? ids.countryId}`;
       await owner.roleAssignment.create({ data: { userId: u.id, role, scopeType, countryId: ids.countryId, regionId: ids.regionId, restaurantId: ids.restaurantId, scopeKey: key } });
       const grant = { role, scopeType, ...ids };
@@ -40,24 +40,24 @@ test("People: hierarchy, lifecycle, visibility, DB invariants", opts, async () =
     const course = await owner.course.create({ data: { slug: `c-${tag}`, status: "PUBLISHED" } });
     await owner.programTemplate.create({ data: { positionId: cashier.id, courseId: course.id, dueInDays: 14 } });
 
-    const staffInv = (email: string, rest = x1.id, role = "STAFF", pos = cashier.id) => ({ kind: "EMPLOYEE", email, fullName: "New Hire", restaurantId: rest, positionId: pos, role, hiredAt: day });
-    const e1 = await S.inviteUser(rdir.ctx, staffInv(`e1-${tag}@test.local`), meta);
+    const staffInv = (username: string, rest = x1.id, role = "STAFF", pos = cashier.id) => ({ kind: "EMPLOYEE", username, fullName: "New Hire", restaurantId: rest, positionId: pos, role, hiredAt: day });
+    const e1 = await S.inviteUser(rdir.ctx, staffInv(`e1-${tag}`.toLowerCase()), meta);
     assert.ok(e1.inviteToken && e1.programsAssigned === 1, "invite link + auto-assigned programme");
     assert.equal(await owner.assignment.count({ where: { userId: e1.userId, source: "POSITION_AUTO" } }), 1);
-    await rej(S.inviteUser(rdir.ctx, staffInv(`e1-${tag}@test.local`), meta), "email_taken");
-    await rej(S.inviteUser(rdir.ctx, staffInv(`x-${tag}@test.local`, x1.id, "RESTAURANT_DIRECTOR"), meta), "hierarchy_violation");
-    await rej(S.inviteUser(rdir.ctx, staffInv(`y-${tag}@test.local`, x2.id), meta), "not_found");        // other region invisible
-    await rej(S.inviteUser(rd.ctx, staffInv(`z-${tag}@test.local`, x2.id), meta), "not_found");
-    const dir = await S.inviteUser(rd.ctx, staffInv(`dir-${tag}@test.local`, x1.id, "RESTAURANT_DIRECTOR"), meta);
-    await rej(S.inviteUser(rd.ctx, { kind: "MANAGER", email: `aud-${tag}@test.local`, fullName: "Aud", role: "AUDITOR", countryId: A.id }, meta), "hierarchy_violation");
-    const aud = await S.inviteUser(ceo.ctx, { kind: "MANAGER", email: `aud-${tag}@test.local`, fullName: "Aud", role: "AUDITOR", countryId: A.id }, meta);
+    await rej(S.inviteUser(rdir.ctx, staffInv(`e1-${tag}`.toLowerCase()), meta), "username_taken");
+    await rej(S.inviteUser(rdir.ctx, staffInv(`x-${tag}`, x1.id, "RESTAURANT_DIRECTOR"), meta), "hierarchy_violation");
+    await rej(S.inviteUser(rdir.ctx, staffInv(`y-${tag}`, x2.id), meta), "not_found");        // other region invisible
+    await rej(S.inviteUser(rd.ctx, staffInv(`z-${tag}`, x2.id), meta), "not_found");
+    const dir = await S.inviteUser(rd.ctx, staffInv(`dir-${tag}`, x1.id, "RESTAURANT_DIRECTOR"), meta);
+    await rej(S.inviteUser(rd.ctx, { kind: "MANAGER", username: `aud-${tag}`, fullName: "Aud", role: "AUDITOR", countryId: A.id }, meta), "hierarchy_violation");
+    const aud = await S.inviteUser(ceo.ctx, { kind: "MANAGER", username: `aud-${tag}`, fullName: "Aud", role: "AUDITOR", countryId: A.id }, meta);
 
     // visibility
-    const e2 = await S.inviteUser(ceo.ctx, staffInv(`e2-${tag}@test.local`, x2.id, "STAFF", fryer.id), meta);
+    const e2 = await S.inviteUser(ceo.ctx, staffInv(`e2-${tag}`, x2.id, "STAFF", fryer.id), meta);
     await rej(S.getPerson(rdir.ctx, e2.userId), "not_found");
     const listR = await S.listPeople(rdir.ctx, {});
     assert.ok(listR.items.some((u: any) => u.id === e1.userId) && !listR.items.some((u: any) => u.id === e2.userId), "restaurant director sees only own restaurant");
-    assert.ok(!listR.items.some((u: any) => u.email.startsWith("ceo-")), "does not see the CEO");
+    assert.ok(!listR.items.some((u: any) => u.username.startsWith("ceo-")), "does not see the CEO");
     const listC = await S.listPeople(ceo.ctx, { pageSize: 100 });
     assert.ok([e1.userId, e2.userId, aud.userId].every((id) => listC.items.some((u: any) => u.id === id)));
     assert.ok(!JSON.stringify(listC).includes("passwordHash"), "password hash never leaves the service");

@@ -8,6 +8,7 @@ import { assertNotFrozen, invalidateControlCache } from "../platform/freeze.ts";
 import { hashPassword } from "../../lib/security/password.ts";
 import { newToken, sha256Hex } from "../../lib/security/tokens.ts";
 import { LANGS } from "../../lib/i18n/config.ts";
+import { USERNAME_RE } from "./validators.ts";
 
 export function authorize(ctx: AuthContext, perm: Permission, target: Target = {}): void {
   if (ctx.gate !== "ok") throw new AppError("session_incomplete", 403);
@@ -24,7 +25,7 @@ export const countryInput = z.object({
 }).refine((v) => v.enabledLangs.includes(v.defaultLang), { message: "defaultLang must be enabled", path: ["defaultLang"] });
 
 export const inviteInput = z.object({
-  email: z.string().trim().toLowerCase().email().max(200),
+  username: z.string().trim().toLowerCase().regex(USERNAME_RE).max(40),
   fullName: z.string().trim().min(2).max(120),
   preferredLang: z.enum(LANGS).default("en"),
 });
@@ -82,15 +83,15 @@ export async function inviteCountryCeo(ctx: AuthContext, countryId: string, raw:
   await withScope(ctx.scope, async (tx) => {
     const country = await tx.country.findUnique({ where: { id: countryId } });
     if (!country || country.archivedAt) throw new AppError("country_not_available", 404);
-    if (await tx.user.findUnique({ where: { email: input.email }, select: { id: true } })) throw new AppError("email_taken", 409);
+    if (await tx.user.findUnique({ where: { username: input.username }, select: { id: true } })) throw new AppError("username_taken", 409);
     const user = await tx.user.create({
-      data: { email: input.email, fullName: input.fullName, preferredLang: input.preferredLang, passwordHash: await hashPassword(newToken(48)), mustChangePassword: true },
+      data: { username: input.username, fullName: input.fullName, preferredLang: input.preferredLang, passwordHash: await hashPassword(newToken(48)), mustChangePassword: true },
     });
     await tx.roleAssignment.create({
       data: { userId: user.id, role: "COUNTRY_CEO", scopeType: "COUNTRY", countryId, scopeKey: `COUNTRY_CEO|COUNTRY|${countryId}`, grantedById: ctx.user.id },
     });
     await tx.userInvite.create({ data: { userId: user.id, tokenHash: sha256Hex(token), createdById: ctx.user.id, expiresAt: new Date(Date.now() + 72 * 3600_000) } });
-    await audit(tx, { actorId: ctx.user.id, action: "user.invite_country_ceo", entityType: "User", entityId: user.id, countryId, ip: meta.ip, userAgent: meta.userAgent, after: { email: input.email, role: "COUNTRY_CEO" } });
+    await audit(tx, { actorId: ctx.user.id, action: "user.invite_country_ceo", entityType: "User", entityId: user.id, countryId, ip: meta.ip, userAgent: meta.userAgent, after: { username: input.username, role: "COUNTRY_CEO" } });
   });
   return { inviteToken: token, expiresInHours: 72 }; // shown once to the Owner; only its hash is stored
 }
@@ -137,12 +138,12 @@ export async function listAuditLogs(ctx: AuthContext, q: { before?: string; limi
     tx.auditLog.findMany({
       where: { ...(q.before ? { id: { lt: BigInt(q.before) } } : {}), ...(q.action ? { action: { startsWith: q.action } } : {}) },
       orderBy: { id: "desc" }, take: take + 1,
-      include: { actor: { select: { email: true, fullName: true } } },
+      include: { actor: { select: { username: true, fullName: true } } },
     }),
   );
   const page = rows.slice(0, take);
   return {
-    items: page.map((r) => ({ id: r.id.toString(), action: r.action, entityType: r.entityType, entityId: r.entityId, actor: r.actor?.email ?? null, ip: r.ip, createdAt: r.createdAt.toISOString() })),
+    items: page.map((r) => ({ id: r.id.toString(), action: r.action, entityType: r.entityType, entityId: r.entityId, actor: r.actor?.username ?? null, ip: r.ip, createdAt: r.createdAt.toISOString() })),
     nextBefore: rows.length > take ? page[page.length - 1].id.toString() : null,
   };
 }

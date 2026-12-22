@@ -65,7 +65,7 @@ test("password policy", () => {
   assert.ok(validatePassword("correct-horse-battery-staple").ok);
   assert.deepEqual(validatePassword("short").errors.includes("too_short"), true);
   assert.ok(validatePassword("MomsTouch123456789").errors.includes("too_common"));
-  assert.ok(validatePassword("ownerowner-xyz-12345", { email: "owner@x.com" }).errors.includes("contains_email"));
+  assert.ok(validatePassword("ownerowner-xyz-12345", { username: "owner" }).errors.includes("contains_username"));
   assert.ok(validatePassword("aaaaaaaaaaaaaaaa").errors.includes("repeated_char"));
 });
 test("rate limiter: blocks after limit, resets after window", async () => {
@@ -110,4 +110,23 @@ test("RLS context from grants", () => {
   const s = scopeFromGrants([{ role: "COUNTRY_CEO", scopeType: "COUNTRY", countryId: "cA-xxxxxxxx" }, { role: "STAFF", scopeType: "RESTAURANT", countryId: "cA-xxxxxxxx", restaurantId: "r1" }]);
   assert.equal(s.isGlobal, false); assert.deepEqual(s.countryIds, ["cA-xxxxxxxx"]);
   assert.deepEqual(scopeFromGrants([{ role: "STAFF", scopeType: "COUNTRY", countryId: "x'; DROP" }]).countryIds, [], "malformed ids are dropped");
+});
+
+test("username format", async () => {
+  const { isValidUsername, normalizeUsername } = await import("../modules/org/validators.ts");
+  assert.ok(isValidUsername(normalizeUsername("  Shams_Surasi ")));
+  for (const bad of ["ab", "a b", "-abc", "x@y.com", "<script>", "a".repeat(41)]) assert.ok(!isValidUsername(bad), bad);
+});
+
+test("database URL cleaning (Prisma P1013)", async () => {
+  const { cleanDbUrl, runtimeDbUrl } = await import("../lib/db-url.ts");
+  const good = "postgresql://u:p@ep-x-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require";
+  assert.ok(cleanDbUrl(good).ok);
+  assert.equal(cleanDbUrl(`"${good}"`).url, good);
+  assert.equal(cleanDbUrl(`psql '${good}'`).url, good);
+  assert.equal(cleanDbUrl(`DATABASE_URL=${good}`).url, good);
+  for (const bad of ["", "   ", "neon.tech/db", "mysql://u:p@h/db", "https://example.com", "postgresql://"]) assert.ok(!cleanDbUrl(bad).ok, bad);
+  assert.match(runtimeDbUrl({ DATABASE_URL: good }), /pgbouncer=true/);
+  assert.throws(() => runtimeDbUrl({ DATABASE_URL: "" }), /DATABASE_URL is empty/);
+  assert.ok(runtimeDbUrl({ APP_DATABASE_URL: good.replace("u:p", "academy_app:x"), DATABASE_URL: "garbage" }).includes("academy_app"));
 });

@@ -81,9 +81,9 @@ export async function getRestaurantDetail(ctx: AuthContext, id: string) {
     if (!r) throw new AppError("not_found", 404);
     const [regions, history] = await Promise.all([
       tx.region.findMany({ where: { AND: [{ countryId: r.countryId, archivedAt: null }, regionWhere(ctx.grants)] }, orderBy: { name: "asc" } }),
-      tx.auditLog.findMany({ where: { entityType: "Restaurant", entityId: id }, orderBy: { id: "desc" }, take: 20, include: { actor: { select: { email: true } } } }),
+      tx.auditLog.findMany({ where: { entityType: "Restaurant", entityId: id }, orderBy: { id: "desc" }, take: 20, include: { actor: { select: { username: true } } } }),
     ]);
-    return { restaurant: r, regions, history: history.map((h) => ({ id: h.id.toString(), action: h.action, actor: h.actor?.email ?? null, createdAt: h.createdAt.toISOString() })) };
+    return { restaurant: r, regions, history: history.map((h) => ({ id: h.id.toString(), action: h.action, actor: h.actor?.username ?? null, createdAt: h.createdAt.toISOString() })) };
   });
 }
 

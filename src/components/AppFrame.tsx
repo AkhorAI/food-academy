@@ -6,7 +6,7 @@ import type { Lang } from "../lib/i18n/config.ts";
 
 export interface NavItem { href: string; label: string }
 /** Shared shell for the learner and studio areas (sidebar + header). */
-export function AppFrame(p: { nav: NavItem[]; email: string; lang: Lang; csrf: string; labels: { language: string; theme: string; logout: string }; children: ReactNode }) {
+export function AppFrame(p: { nav: NavItem[]; username: string; lang: Lang; csrf: string; labels: { language: string; theme: string; logout: string }; children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="border-[var(--line)] bg-[var(--card)] p-4 md:w-64 md:border-e">
@@ -17,7 +17,7 @@ export function AppFrame(p: { nav: NavItem[]; email: string; lang: Lang; csrf: s
       </aside>
       <div className="flex-1">
         <header className="flex items-center justify-between gap-3 border-b border-[var(--line)] p-4">
-          <span className="text-sm text-[var(--muted)]">{p.email}</span>
+          <span className="text-sm text-[var(--muted)]">{p.username}</span>
           <div className="flex items-center gap-2"><LangSwitch current={p.lang} label={p.labels.language} /><ThemeToggle label={p.labels.theme} /><LogoutButton label={p.labels.logout} csrf={p.csrf} /></div>
         </header>
         <main className="mx-auto max-w-4xl space-y-6 p-6">{p.children}</main>
