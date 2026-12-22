@@ -1,7 +1,7 @@
 {
   "name": "mom-touch-academy",
   "private": true,
-  "version": "0.10.2",
+  "version": "0.10.3",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,9 +20,9 @@
     "questions:import": "tsx scripts/import-questions.ts content/seed/question-bank.manual.json content/seed/question-bank.pilot.json",
     "test": "node --test src/tests/security.test.ts src/tests/i18n.test.ts src/tests/org.test.ts src/tests/roles.test.ts src/tests/content.test.ts src/tests/quiz.test.ts src/tests/practical.test.ts src/tests/inspection.test.ts src/tests/analytics.test.ts",
     "test:db": "node --test src/tests/db-isolation.test.ts src/tests/db-org.test.ts src/tests/db-people.test.ts src/tests/db-academy.test.ts src/tests/db-quiz.test.ts src/tests/db-practical.test.ts src/tests/db-inspection.test.ts src/tests/db-analytics.test.ts",
-    "db:harden": "prisma db execute --file prisma/sql/01_grants.sql && prisma db execute --file prisma/sql/02_rls.sql && prisma db execute --file prisma/sql/03_audit.sql && prisma db execute --file prisma/sql/04_invariants.sql",
+    "db:harden": "prisma db execute --schema prisma/schema.prisma --file prisma/sql/01_grants.sql && prisma db execute --schema prisma/schema.prisma --file prisma/sql/02_rls.sql && prisma db execute --schema prisma/schema.prisma --file prisma/sql/03_audit.sql && prisma db execute --schema prisma/schema.prisma --file prisma/sql/04_invariants.sql",
     "typecheck": "tsc --noEmit",
-    "vercel-build": "node scripts/vercel-setup.mjs && next build"
+    "vercel-build": "node scripts/db-setup.mjs && next build"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.0.0",

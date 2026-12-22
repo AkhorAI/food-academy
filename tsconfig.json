@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022", "lib": ["dom", "dom.iterable", "esnext"], "module": "esnext", "moduleResolution": "bundler",
-    "strict": true, "noEmit": true, "allowImportingTsExtensions": true, "esModuleInterop": true, "skipLibCheck": true,
+    "strict": true, "allowJs": true, "noEmit": true, "allowImportingTsExtensions": true, "esModuleInterop": true, "skipLibCheck": true,
     "jsx": "preserve", "incremental": true, "resolveJsonModule": true, "isolatedModules": true, "verbatimModuleSyntax": false,
     "plugins": [{ "name": "next" }]
   },
