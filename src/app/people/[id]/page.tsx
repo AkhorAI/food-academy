@@ -27,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <>
       <p className="text-sm"><Link className="underline" href="/people">← {t("people.title")}</Link></p>
       <h1 className="text-2xl font-bold">{p.user.fullName} {p.self && <span className="text-base font-normal text-[var(--muted)]">{t("people.you")}</span>}</h1>
-      <p className="text-sm text-[var(--muted)]">{p.user.email}{p.user.phone ? ` · ${p.user.phone}` : ""} · {p.user.preferredLang} · {stLabel} · {p.user.twoFactorEnabled ? t("people.mfa_on") : t("people.mfa_off")}{p.user.mustChangePassword ? ` · ${t("people.pending")}` : ""}</p>
+      <p className="text-sm text-[var(--muted)]">{p.user.username}{p.user.phone ? ` · ${p.user.phone}` : ""} · {p.user.preferredLang} · {stLabel} · {p.user.twoFactorEnabled ? t("people.mfa_on") : t("people.mfa_off")}{p.user.mustChangePassword ? ` · ${t("people.pending")}` : ""}</p>
       <section className="space-y-2"><h2 className="text-lg font-semibold">{t("people.roles")}</h2><p className="text-sm">{p.roles.length ? p.roles.map((r) => roleLabel(lang, r.role)).join(", ") : "—"}</p></section>
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">{t("people.job_history")}</h2>

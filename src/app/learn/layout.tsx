@@ -8,6 +8,6 @@ export default async function Layout({ children }: { children: ReactNode }) {
   if (canUseAnalytics(ctx)) nav.push({ href: "/learn/analytics", label: t("nav.analytics") });
   if (canUseOrg(ctx)) nav.push({ href: "/org", label: t("nav.org") });
   if (canUseStudio(ctx)) nav.push({ href: "/studio", label: t("nav.studio") });
-  return <AppFrame nav={nav} email={ctx.user.email} lang={lang} csrf={ctx.csrf} labels={{ language: t("common.language"), theme: t("common.theme"), logout: t("nav.logout") }}>
+  return <AppFrame nav={nav} username={ctx.user.username} lang={lang} csrf={ctx.csrf} labels={{ language: t("common.language"), theme: t("common.theme"), logout: t("nav.logout") }}>
     {children}</AppFrame>;
 }

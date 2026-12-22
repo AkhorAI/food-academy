@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const [list, opts] = await Promise.all([listPeople(ctx, sp), peopleFormOptions(ctx)]);
   const l = {
     search: t("people.search"), allRestaurants: t("people.all_restaurants"), stActive: t("people.st_active"), stSuspended: t("people.st_suspended"), stArchived: t("people.st_archived"),
-    prev: t("people.prev"), next: t("people.next"), add: t("people.add"), employee: t("people.employee"), manager: t("people.manager"), fullname: t("people.fullname"), email: t("people.email"), phone: t("people.phone"),
+    prev: t("people.prev"), next: t("people.next"), add: t("people.add"), employee: t("people.employee"), manager: t("people.manager"), fullname: t("people.fullname"), username: t("people.username"), phone: t("people.phone"),
     restaurant: t("people.restaurant"), position: t("people.position"), role: t("people.role"), hired: t("people.hired"), country: t("people.country"), region: t("people.region"), language: t("people.language"),
     inviteLink: t("people.invite_link"), error: t("common.error"),
   };
@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <table className="w-full text-sm"><tbody>
             {list.items.map((u) => (
               <tr key={u.id} className="border-t border-[var(--line)] first:border-t-0">
-                <td className="p-3"><Link className="font-medium hover:underline" href={`/people/${u.id}`}>{u.fullName}</Link>{u.id === ctx.user.id && <span className="ms-1 text-xs text-[var(--muted)]">{t("people.you")}</span>}<div className="text-xs text-[var(--muted)]">{u.email}</div></td>
+                <td className="p-3"><Link className="font-medium hover:underline" href={`/people/${u.id}`}>{u.fullName}</Link>{u.id === ctx.user.id && <span className="ms-1 text-xs text-[var(--muted)]">{t("people.you")}</span>}<div className="text-xs text-[var(--muted)]">{u.username}</div></td>
                 <td className="p-3">{u.roles.map((r) => roleLabel(lang, r)).join(", ")}</td>
                 <td className="p-3 text-[var(--muted)]">{u.employment ? `${u.employment.restaurant.code} · ${positionLabel(lang, u.employment.position.code, u.employment.position.nameEn)}` : "—"}</td>
                 <td className="p-3 text-xs">{u.mustChangePassword ? t("people.pending") : ""}{u.lockedUntil && new Date(u.lockedUntil) > new Date() ? ` ${t("people.locked")}` : ""}</td>

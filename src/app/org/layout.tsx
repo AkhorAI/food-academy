@@ -19,7 +19,7 @@ export default async function OrgLayout({ children }: { children: ReactNode }) {
       </aside>
       <div className="flex-1">
         <header className="flex items-center justify-between gap-3 border-b border-[var(--line)] p-4">
-          <span className="text-sm text-[var(--muted)]">{ctx.user.email}</span>
+          <span className="text-sm text-[var(--muted)]">{ctx.user.username}</span>
           <div className="flex items-center gap-2"><LangSwitch current={lang} label={t("common.language")} /><ThemeToggle label={t("common.theme")} /><LogoutButton label={t("nav.logout")} csrf={ctx.csrf} /></div>
         </header>
         <main className="space-y-6 p-6">{children}</main>

@@ -9,7 +9,7 @@ export default async function Page() {
   if (ctx) redirect(pathForGate(ctx.gate, isOwnerCtx(ctx), canUseOrg(ctx)));
   return (
     <AuthCard title={t(lang, "login.title")} lang={lang} langLabel={t(lang, "common.language")} themeLabel={t(lang, "common.theme")}>
-      <LoginForm l={{ email: t(lang, "login.email"), password: t(lang, "login.password"), submit: t(lang, "login.submit"), loading: t(lang, "common.loading"), error: t(lang, "common.error") }} />
+      <LoginForm l={{ username: t(lang, "login.username"), password: t(lang, "login.password"), submit: t(lang, "login.submit"), loading: t(lang, "common.loading"), error: t(lang, "common.error") }} />
     </AuthCard>
   );
 }

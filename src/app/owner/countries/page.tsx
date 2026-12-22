@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   const { ctx, t } = await requirePage("owner");
   const countries = await listCountries(ctx);
-  const l = { code: t("countries.code"), name: t("countries.name"), language: t("countries.language"), create: t("countries.create"), archive: t("countries.archive"), invite: t("countries.invite"), archived: t("countries.archived"), email: t("countries.email"), fullname: t("countries.fullname"), link: t("countries.link"), reason: t("common.reason"), confirm: t("common.yes"), error: t("common.error") };
+  const l = { code: t("countries.code"), name: t("countries.name"), language: t("countries.language"), create: t("countries.create"), archive: t("countries.archive"), invite: t("countries.invite"), archived: t("countries.archived"), username: t("countries.username"), fullname: t("countries.fullname"), link: t("countries.link"), reason: t("common.reason"), confirm: t("common.yes"), error: t("common.error") };
   return (
     <>
       <h1 className="text-2xl font-bold">{t("countries.title")}</h1>
