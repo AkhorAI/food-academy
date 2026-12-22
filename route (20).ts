@@ -1,4 +1,4 @@
-import { route } from "../../../../../lib/api.ts";
-import * as l from "../../../../../modules/learning/learning-service.ts";
+import { route } from "../../../../lib/api.ts";
+import * as c from "../../../../modules/content/content-service.ts";
 
-export const GET = route({ auth: "ok" }, async (r) => ({ item: await l.getCourseForLearner(r.ctx!, (await r.params()).id) }));
+export const POST = route({ auth: "ok" }, async (r) => ({ item: await c.addLesson(r.ctx!, r.body, r.meta) }));

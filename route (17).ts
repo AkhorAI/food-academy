@@ -1,4 +1,6 @@
-import { route } from "../../../lib/api.ts";
-import * as s from "../../../modules/inspection/inspection-service.ts";
-export const GET = route({ auth: "ok" }, async (r) => ({ items: await s.listInspections(r.ctx!), options: await s.inspectOptions(r.ctx!) }));
-export const POST = route({ auth: "ok" }, async (r) => ({ item: await s.startInspection(r.ctx!, r.body, r.meta) }));
+import { route } from "../../../../../lib/api.ts";
+import * as c from "../../../../../modules/content/content-service.ts";
+
+export const GET = route({ auth: "ok" }, async (r) => ({ item: await c.getCourseTree(r.ctx!, (await r.params()).id) }));
+/** POST body: { status: "PUBLISHED" | "ARCHIVED" } */
+export const POST = route({ auth: "ok" }, async (r) => c.setCourseStatus(r.ctx!, (await r.params()).id, (r.body as { status: "PUBLISHED" | "ARCHIVED" }).status, r.meta));

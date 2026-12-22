@@ -1,10 +1,6 @@
-import { z } from "zod";
-import { route } from "../../../../lib/api.ts";
-import { acceptInvite } from "../../../../modules/identity/service.ts";
+import { route } from "../../../../../lib/api.ts";
+import * as p from "../../../../../modules/practical/practical-service.ts";
 
-const body = z.object({ token: z.string().min(20).max(200), password: z.string().min(1).max(256) });
-
-export const POST = route({ auth: "none" }, async (r) => {
-  await acceptInvite(body.parse(r.body), r.meta);
-  return { ok: true };
-});
+export const GET = route({ auth: "ok" }, async (r) => ({ item: await p.getTemplateEditor(r.ctx!, (await r.params()).id) }));
+export const PUT = route({ auth: "ok" }, async (r) => p.updateTemplate(r.ctx!, (await r.params()).id, r.body, r.meta));
+export const POST = route({ auth: "ok" }, async (r) => p.transitionTemplate(r.ctx!, (await r.params()).id, String((r.body as { step?: string }).step), r.meta));

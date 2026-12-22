@@ -1,4 +1,4 @@
 import { route } from "../../../../../lib/api.ts";
-import * as q from "../../../../../modules/quiz/quiz-service.ts";
+import * as s from "../../../../../modules/standards/standards-service.ts";
 
-export const POST = route({ auth: "ok" }, async (r) => q.revokeCertificate(r.ctx!, (await r.params()).id, r.body, r.meta));
+export const GET = route({ auth: "ok" }, async (r) => ({ item: await s.ackReport(r.ctx!, (await r.params()).id) }));

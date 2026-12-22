@@ -1,8 +1,11 @@
 import { route } from "../../../../lib/api.ts";
-import { logout } from "../../../../modules/identity/service.ts";
+import * as l from "../../../../modules/learning/learning-service.ts";
+import { AppError } from "../../../../lib/errors.ts";
 
-export const POST = route({ auth: "any" }, async (r) => {
-  await logout(r.ctx!, r.meta);
-  r.clearSession();
-  return { ok: true };
+export const GET = route({ auth: "ok" }, async (r) => ({ item: await l.listPrograms(r.ctx!) }));
+export const POST = route({ auth: "ok" }, async (r) => {
+  const { action } = await r.params();
+  if (action === "set") return l.setProgram(r.ctx!, r.body, true, r.meta);
+  if (action === "remove") return l.setProgram(r.ctx!, r.body, false, r.meta);
+  throw new AppError("not_found", 404);
 });
