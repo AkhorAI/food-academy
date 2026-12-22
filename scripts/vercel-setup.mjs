@@ -74,9 +74,9 @@ writeFileSync(roleSql, [
   ""
 ].join("\n"));
 info("Creating/updating the restricted role academy_app ...");
-run(bin("prisma"), ["db", "execute", "--file", roleSql]);
+run(bin("prisma"), ["db", "execute", "--file", roleSql, "--schema", "prisma/schema.prisma"]);
 info("Pushing the schema (tables) ...");
-run(bin("prisma"), ["db", "push", "--skip-generate"]);
+run(bin("prisma"), ["db", "push", "--skip-generate", "--schema", "prisma/schema.prisma"]);
 for (const f of ["01_grants", "02_rls", "03_audit", "04_invariants"]) {
   info("Applying prisma/sql/" + f + ".sql ...");
   run(bin("prisma"), ["db", "execute", "--file", "prisma/sql/" + f + ".sql"]);
