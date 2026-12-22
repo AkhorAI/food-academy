@@ -34,6 +34,17 @@ Test-only mistakes were also corrected (quiz test without `countryId`, CSV asser
 
 ## Demo data (v0.9.2)
 `npm run demo:seed` (after `db:seed`, `import:manual`, `import:questions`) creates a demo country UZ / Tashkent / restaurant UZ-TSH01,
-users author/reviewer/quality/ceo/director/manager/staff/staff2/staff3 `@demo.test` (password in `scripts/demo-seed.ts`; DEMO ONLY, never run in production),
+users author/reviewer/quality/ceo/director/manager/staff/staff2/staff3 (login = username, no domain) (password in `scripts/demo-seed.ts`; DEMO ONLY, never run in production),
 published courses, a quiz, standards, a practical template and an inspection with corrective actions.
 Fix in 0.9.2: global-scope users who are not OWNER (author, reviewer) were redirected to /owner and got "forbidden".
+
+
+## Login by username (v0.10.0)
+* Sign-in is by **username + password** (no e-mail). Username: 3-40 chars, `a-z 0-9 . _ -`, stored lowercase, unique.
+* First Owner: set `BOOTSTRAP_OWNER_USERNAME=shams_surasi` and a long `BOOTSTRAP_OWNER_PASSWORD` in `.env`, run `npm run db:seed`, then delete the password from `.env`.
+  The password is deliberately **not** in the source code. A 4-digit password is rejected by the 14-character policy.
+* The Owner still must change the password and enrol 2FA at first login (security rules from the master prompt are unchanged).
+* Existing database: `ALTER TABLE "User" RENAME COLUMN email TO username; ALTER TABLE "LoginAttempt" RENAME COLUMN email TO username;` (fresh installs need nothing).
+* Known test flakiness (not a product bug): `db-people` picks a 1-in-26 country code and can collide with leftovers of earlier runs; re-run it.
+
+* v0.10.1: the deprecated `"prisma"` key in package.json was moved to `prisma.config.ts` (https://pris.ly/prisma-config); `.env` is loaded there.
