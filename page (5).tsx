@@ -1,24 +1,32 @@
-import { notFound } from "next/navigation";
-import { requirePage } from "../../../../lib/page.ts";
-import { getInspection, restaurantPeople } from "../../../../modules/inspection/inspection-service.ts";
-import { AppError } from "../../../../lib/errors.ts";
-import { InspectForm } from "../../../../components/inspection-client.tsx";
-import { inspectionLabels } from "../../../../lib/i18n/inspection-labels.ts";
+import Link from "next/link";
+import { requirePage } from "../../lib/page.ts";
+import { listCourses } from "../../modules/content/content-service.ts";
+import { prisma } from "../../lib/db.ts";
+import { can } from "../../lib/rbac/permissions.ts";
+import { CourseCreate } from "../../components/studio-client.tsx";
+import { studioLabels } from "../../lib/i18n/studio-labels.ts";
 
 export const dynamic = "force-dynamic";
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params; const { ctx, lang, t } = await requirePage("learn");
-  const x = await getInspection(ctx, id).catch((e) => { if (e instanceof AppError && e.status === 404) notFound(); throw e; });
-  const people = x.can.complete ? await restaurantPeople(ctx, x.restaurantId) : [];
-  const l = inspectionLabels(lang);
-  return (<>
-    <div><h1 className="text-2xl font-bold">{x.title}</h1><p className="text-sm text-[var(--muted)]">{x.restaurant} · {x.inspector} · {new Date(x.startedAt).toLocaleString()}</p>
-      {x.status === "COMPLETED" && <p className={`mt-1 font-semibold ${x.passed ? "text-green-600" : "text-red-600"}`}>{x.passed ? t("insp.passed") : t("insp.failed")} · {x.scorePct}% ({l["prac.pass_mark"]} {x.passPct}%)</p>}</div>
-    {x.instruction && <p>{x.instruction}</p>}
-    {x.can.complete ? <InspectForm l={l} csrf={ctx.csrf} inspectionId={x.id} countryId={x.countryId} evidenceOnFail={x.evidenceOnFail} people={people}
-      items={x.items.map((i) => ({ id: i.id, text: i.text, guidance: i.guidance, severity: i.severity, mandatory: i.mandatory, maxScore: i.maxScore }))} /> : (
-      <ol className="space-y-2">{x.items.map((i, n) => <li key={i.id} className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-3">
-        <p>{n + 1}. {i.text} {i.mandatory && <span className="text-xs text-red-600">({l["insp.mandatory"]})</span>}</p>
-        <p className={`text-sm ${i.result === "FAIL" ? "text-red-600" : "text-[var(--muted)]"}`}>{i.result === "PASS" ? l["insp.pass"] : i.result === "FAIL" ? `${l["insp.fail"]} — ${i.note ?? ""}` : i.result === "NOT_APPLICABLE" ? l["insp.na"] : "—"}{i.corrective ? ` · ${t(`ca.st.${i.corrective.status}` as never)}` : ""}</p></li>)}</ol>)}
-  </>);
+export default async function Page() {
+  const { ctx, lang, t } = await requirePage("studio");
+  const courses = await listCourses(ctx);
+  const cs = await prisma.country.findMany({ where: ctx.scope.isGlobal ? {} : { id: { in: ctx.scope.countryIds } }, orderBy: { name: "asc" } });
+  const options = [...(can(ctx.grants, "content:write", { countryId: null }) ? [{ id: null, label: "Global" }] : []),
+    ...cs.filter((c) => can(ctx.grants, "content:write", { countryId: c.id })).map((c) => ({ id: c.id, label: c.name }))];
+  return (
+    <>
+      <h1 className="text-2xl font-bold">{t("studio.title")}</h1>
+      {options.length > 0 && <CourseCreate l={studioLabels(lang)} csrf={ctx.csrf} countries={options} />}
+      {ctx.scope.isGlobal && <Link className="underline" href="/studio/programs">{t("studio.programs")}</Link>}
+      {courses.length === 0 ? <p className="text-[var(--muted)]">{t("studio.empty")}</p> : (
+        <ul className="divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--card)]">
+          {courses.map((c) => (
+            <li key={c.id}><Link href={`/studio/courses/${c.id}`} className="flex items-center justify-between p-3 hover:bg-[var(--hover)]">
+              <span>{c.translations.find((x) => x.lang === c.fallbackLang)?.title ?? c.slug}</span>
+              <span className="text-xs text-[var(--muted)]">{c.status} · {c._count.modules}</span></Link></li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
 }

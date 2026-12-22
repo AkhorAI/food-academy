@@ -1,48 +1,30 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePage } from "../../../../lib/page.ts";
-import { getCourseForLearner } from "../../../../modules/learning/learning-service.ts";
+import { getLessonEditor } from "../../../../modules/content/content-service.ts";
 import { AppError } from "../../../../lib/errors.ts";
-import { quizzesForCourse } from "../../../../modules/quiz/quiz-service.ts";
-import { StartQuiz } from "../../../../components/quiz-player.tsx";
+import { can } from "../../../../lib/rbac/permissions.ts";
+import { LessonEditor, NewVersionButton } from "../../../../components/studio-client.tsx";
+import { studioLabels } from "../../../../lib/i18n/studio-labels.ts";
+import type { Block } from "../../../../lib/content/blocks.ts";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const { ctx, t } = await requirePage("learn");
-  const c = await getCourseForLearner(ctx, id).catch((e) => { if (e instanceof AppError && e.status === 404) notFound(); throw e; });
-  const quizzes = await quizzesForCourse(ctx, id);
-  const ql = { error: t("common.error") };
+export default async function Page({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ version?: string }> }) {
+  const { id } = await params; const sp = await searchParams;
+  const { ctx, lang } = await requirePage("studio");
+  const d = await getLessonEditor(ctx, id, sp.version).catch((e) => { if (e instanceof AppError && e.status === 404) notFound(); throw e; });
+  const l = studioLabels(lang); const cid = d.course.countryId;
+  const latest = d.versions[0];
   return (
     <>
-      <h1 className="text-2xl font-bold">{c.title}</h1>
-      <p className="text-sm text-[var(--muted)]">{t("learn.progress")}: {c.progress.done}/{c.progress.total} · {c.progress.percent}%</p>
-      {c.modules.map((m) => (
-        <section key={m.id} className="space-y-2">
-          <h2 className="text-lg font-semibold">{m.title}</h2>
-          <ul className="divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--card)]">
-            {m.lessons.map((l) => (
-              <li key={l.id} className="flex items-center justify-between gap-3 p-3">
-                <span className={l.state === "LOCKED" ? "text-[var(--muted)]" : ""}>{l.state === "COMPLETED" ? "✓ " : l.state === "LOCKED" ? "🔒 " : ""}{l.title}</span>
-                {l.state === "LOCKED" ? <span className="text-xs text-[var(--muted)]">{t("learn.locked")}</span>
-                  : <Link href={`/learn/lessons/${l.id}`} className="rounded-lg border border-[var(--line)] px-3 py-1 text-sm hover:bg-[var(--hover)]">{l.state === "COMPLETED" ? t("learn.completed") : t("learn.open")}</Link>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {quizzes.length > 0 && (
-        <section className="space-y-2"><h2 className="text-lg font-semibold">{t("quiz.title")}</h2>
-          <ul className="divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--card)]">
-            {quizzes.map((q) => {
-              const open = q.attempts.find((a) => a.status === "IN_PROGRESS"); const passed = q.attempts.some((a) => a.passed);
-              return (
-                <li key={q.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
-                  <span>{q.isFinalExam ? `${t("quiz.final")} · ` : ""}{q.code}<span className="ms-2 text-xs text-[var(--muted)]">{t("quiz.pass_score")}: {q.passScorePct}%{q.timeLimitSec ? ` · ${Math.round(q.timeLimitSec / 60)} min` : ""}{q.maxAttempts ? ` · ${t("quiz.attempts")}: ${q.attempts.length}/${q.maxAttempts}` : ""}</span></span>
-                  {passed ? <span className="text-green-600">✓ {t("quiz.passed")}</span> : <StartQuiz quizId={q.id} csrf={ctx.csrf} l={ql} label={open ? t("quiz.continue") : q.attempts.length ? t("quiz.retake") : t("quiz.start")} />}
-                </li>);
-            })}
-          </ul></section>)}
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {d.versions.map((v) => <Link key={v.id} href={`/studio/lessons/${id}?version=${v.id}`} className={`rounded border px-2 py-1 ${v.id === d.version.id ? "border-[var(--brand)] font-semibold" : "border-[var(--line)]"}`}>v{v.versionNo} · {v.status}</Link>)}
+        {latest.status === "PUBLISHED" && can(ctx.grants, "content:write", { countryId: cid }) && <NewVersionButton l={l} csrf={ctx.csrf} lessonId={id} />}
+      </div>
+      <LessonEditor key={d.version.id} l={l} csrf={ctx.csrf} versionId={d.version.id} status={d.version.status} canEdit={d.canEdit}
+        canReview={can(ctx.grants, "content:review", { countryId: cid })} canPublish={can(ctx.grants, "content:publish", { countryId: cid })}
+        fallbackLang={d.course.fallbackLang} countryId={cid} coverage={d.coverage} reviewNote={d.version.reviewNote}
+        translations={d.translations.map((t) => ({ lang: t.lang, title: t.title, blocks: t.blocks as unknown as Block[], status: t.status }))} />
     </>
   );
 }
