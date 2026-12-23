@@ -13,6 +13,15 @@ if (process.env.NODE_ENV !== "production") g.__prisma = prisma;
 if (process.env.NODE_ENV === "production" && !building && !process.env.APP_DATABASE_URL?.trim())
   console.error("[security] APP_DATABASE_URL is not set: the app is using DATABASE_URL, which may bypass Row-Level Security. Set APP_DATABASE_URL to the restricted academy_app role.");
 
+if (process.env.NODE_ENV === "production" && !building) {
+  try {
+    const u = new URL(runtimeDbUrl());
+    const which = process.env.APP_DATABASE_URL?.trim() ? "APP_DATABASE_URL" : "DATABASE_URL";
+    // Never prints the password: only where the app connects and as whom.
+    console.info("[db] using " + which + " user=" + decodeURIComponent(u.username) + " host=" + u.hostname + " port=" + (u.port || "5432") + " db=" + u.pathname.slice(1) + " passwordLength=" + decodeURIComponent(u.password).length + " params=" + [...u.searchParams.keys()].join(","));
+  } catch (e) { console.error("[db] connection string problem: " + (e as Error).message); }
+}
+
 export type Tx = Prisma.TransactionClient;
 
 /**
