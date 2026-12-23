@@ -16,9 +16,12 @@ async function bootstrapOwner() {
   const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1 }); // Argon2id
   const user = await prisma.user.upsert({
     where: { username },
-    update: {},
+    // Normally an existing Owner is left untouched. Setting BOOTSTRAP_OWNER_RESET=1 (server configuration only) re-applies
+    // BOOTSTRAP_OWNER_PASSWORD and forces a password change at the next login. Remove the variable afterwards.
+    update: process.env.BOOTSTRAP_OWNER_RESET === "1" ? { passwordHash, mustChangePassword: true } : {},
     create: { username, fullName: "Platform Owner", passwordHash, mustChangePassword: true, preferredLang: "en" },
   });
+  if (process.env.BOOTSTRAP_OWNER_RESET === "1") console.log("Owner password reset from BOOTSTRAP_OWNER_PASSWORD (remove BOOTSTRAP_OWNER_RESET now).");
   await prisma.roleAssignment.upsert({
     where: { userId_scopeKey: { userId: user.id, scopeKey: "OWNER|GLOBAL|*" } },
     update: {},
