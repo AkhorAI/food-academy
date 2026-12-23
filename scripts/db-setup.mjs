@@ -95,6 +95,16 @@ for (const f of ["01_grants", "02_rls", "03_audit", "04_invariants"]) {
 if (env.BOOTSTRAP_OWNER_USERNAME?.trim() && env.BOOTSTRAP_OWNER_PASSWORD) { info("Seeding positions and the Owner account ..."); run(bin("tsx"), ["prisma/seed.ts"]); }
 else info("BOOTSTRAP_OWNER_* not set: Owner not (re)created.");
 
+// ---- 4. content: lessons + question bank (idempotent; imported as DRAFT/IN_REVIEW, so learners see nothing until a reviewer approves) ----
+for (const [name, args] of [
+  ["lessons", ["scripts/import-manual.ts"]],
+  ["questions", ["scripts/import-questions.ts", "content/seed/question-bank.manual.json", "content/seed/question-bank.pilot.json"]],
+]) {
+  info("Importing " + name + " ...");
+  const r = spawnSync(bin("tsx"), args, { stdio: "inherit", env });
+  if (r.status !== 0) info("WARNING: " + name + " import failed (exit " + r.status + "). The site still works; content can be imported later.");
+}
+
 const app = clean(env.APP_DATABASE_URL);
 if (!app.ok) info("WARNING: APP_DATABASE_URL " + app.error + ". Set it to postgresql://academy_app:APP_DB_PASSWORD@POOLED_HOST/" + dbName + "?sslmode=require so the app runs with Row-Level Security.");
 info("Database ready.");
