@@ -15,10 +15,20 @@ export function cleanDbUrl(raw: string | undefined | null): DbUrlResult {
   return { ok: true, url: v };
 }
 
-/** Neon pooled hosts ("-pooler") run PgBouncer: Prisma needs pgbouncer=true there. */
+/**
+ * Makes a Neon connection string safe for Prisma:
+ *  - pooled hosts ("-pooler") run PgBouncer, so pgbouncer=true is needed;
+ *  - remote hosts need TLS, so sslmode=require is added when missing;
+ *  - channel_binding is not supported by Prisma's engine and makes the host look unreachable, so it is removed;
+ *  - connect_timeout=30 lets a sleeping Neon compute wake up (Prisma's default is 5 seconds).
+ */
 export function withPoolerFlag(url: string): string {
   const u = new URL(url);
+  const local = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(u.hostname);
   if (u.hostname.includes("-pooler") && !u.searchParams.has("pgbouncer")) u.searchParams.set("pgbouncer", "true");
+  if (!local && !u.searchParams.has("sslmode")) u.searchParams.set("sslmode", "require");
+  u.searchParams.delete("channel_binding");
+  if (!local && !u.searchParams.has("connect_timeout")) u.searchParams.set("connect_timeout", "30");
   return u.toString();
 }
 
